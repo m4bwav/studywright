@@ -15,3 +15,5 @@ Script: `python scripts/test_sw_reuse.py` (misconception reuse, pairs, why follo
 Script: `python scripts/test_sw_glossary.py` (glossary match logic, its JS twin under node, glossary check rules, cross-deck missing-term warning). Headless Chrome probe of the built states-of-matter sample (cards, viewport clamp, register switch). Passed 2026-11-21.
 
 Script: `python scripts/test_sw_purpose.py` (VAGUE-PRACTICE and NO-WHY-LINE in `sw.py check`). Passed 2026-11-29.
+
+Script: `python scripts/test_sw_books3.py` (the `elaborate` key check and the WARMUP-OVER-4 day-2 warm-up size warning in `sw.py records`). Passed 2026-11-29.

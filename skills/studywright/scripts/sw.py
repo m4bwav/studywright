@@ -8,7 +8,8 @@
   sw.py records [--from DIR] [--to DIR]
         file the studywright-*.json records the games save (default from
         ~/Downloads) into DIR/<deck>/ as JSON + Markdown and rebuild DIR/INDEX.md,
-        the paper trail agents read before writing the next test (default ./records)
+        the paper trail agents read before writing the next test (default ./records);
+        warns WARMUP-OVER-4 when a filed record's day-2 warm-up list tops about 4 items
 """
 import json, re, sys, html
 from pathlib import Path
@@ -116,6 +117,7 @@ def check(deck):
                 errs += check_item(sub, f"{tag}.{k}{j}")
     errs += check_objectives(deck)
     errs += check_hooks(deck)
+    errs += check_elaborate(deck)
     errs += check_reuse(deck)
     errs += check_glossary(deck)
     check_praise(deck)
@@ -261,6 +263,19 @@ def check_hooks(deck):
         typed += q.get("type") == "type"
     if typed >= 5 and hooked == 0:
         WARNS.append(f"{typed} typed-recall items and no 'hook': give the hardest bare facts a mnemonic hint")
+    return errs
+
+
+def check_elaborate(deck):
+    """Optional per-question 'elaborate': a one-line prompt connecting the right answer to
+    something the student already knows, shown after a correct answer on a concept or rule
+    item (distinct from 'hook', which is a mnemonic shown after a miss on a bare fact).
+    Fails on a non-string or empty elaborate."""
+    errs = []
+    for i, q in enumerate(deck.get("questions", []), 1):
+        e = q.get("elaborate")
+        if e is not None and (not isinstance(e, str) or not e.strip()):
+            errs.append(f"q{i}: 'elaborate' must be a non-empty string")
     return errs
 
 
@@ -449,6 +464,17 @@ def record_md(r):
     return "\n".join(L) + "\n"
 
 
+def check_warmup(r):
+    """Warn when a filed record's first-try misses - the list that becomes next session's
+    live day-2 warm-up (game.html serves them first, title screen names the count) - run past
+    about 4 items. Cowan (2001) puts working memory nearer four items than Miller's 7+-2,
+    which fits a short list shown mid-game better."""
+    n = len(r.get("first_try_misses") or [])
+    if n > 4:
+        WARNS.append(f"WARMUP-OVER-4 {r.get('deck', '?')}: day-2 warm-up list has {n} items, "
+                      "more than about 4 (Cowan 2001); split the rest into a follow-up deck")
+
+
 def records(argv):
     src = Path(argv[argv.index("--from") + 1]) if "--from" in argv else Path.home() / "Downloads"
     dst = Path(argv[argv.index("--to") + 1]) if "--to" in argv else Path("records")
@@ -467,6 +493,7 @@ def records(argv):
             d.mkdir(parents=True, exist_ok=True)
             (d / f"{base}.json").write_text(json.dumps(r, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
             (d / f"{base}.md").write_text(record_md(r), encoding="utf-8", newline="\n")
+            check_warmup(r)
             new += 1
     rows = []
     for j in sorted(dst.glob("*/*.json")):
@@ -485,6 +512,8 @@ def records(argv):
             "and what was typed. Write the next follow-up deck from the missed topics.\n\n"
             "| Date | Game | Hero | First try | Missed topics |\n|---|---|---|---|---|\n" + "\n".join(rows) + "\n",
             encoding="utf-8", newline="\n")
+    for w in WARNS:
+        print("WARN", w)
     print(f"filed {new} new record(s); {len(rows)} listed in {dst / 'INDEX.md'}")
     return 0
 
