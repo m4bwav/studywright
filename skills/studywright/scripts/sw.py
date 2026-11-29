@@ -119,6 +119,7 @@ def check(deck):
     errs += check_reuse(deck)
     errs += check_glossary(deck)
     check_praise(deck)
+    check_purpose(deck)
     return errs
 
 
@@ -312,6 +313,21 @@ def check_reuse(deck):
         WARNS.append("science deck with no predict item: ask 'what will happen if...?' before the reason shows")
     return errs
 
+
+PURPOSE = re.compile(r"(?<![a-z])(because|so you|so that|why|matters?|helps?|needs?|lets you|on the test|in order to)(?![a-z])", re.I)
+
+
+def check_purpose(deck):
+    """Next-action and why-line hints (GTD for Teens; Pink, Drive ch. 6 homework test).
+    - WARN VAGUE-PRACTICE when `practice` is three words or fewer ("practice math"): name the skill
+      and the form of practice, like a next action.
+    - WARN NO-WHY-LINE when neither `intro` nor `practice` says why the run matters."""
+    p = deck.get("practice")
+    if isinstance(p, str) and len(p.split()) <= 3:
+        WARNS.append(f"VAGUE-PRACTICE: '{p}' is too vague; name the skill and the form ('type the formula for each shape, then use it')")
+    text = " ".join(str(deck.get(k, "")) for k in ("intro", "practice"))
+    if not PURPOSE.search(text):
+        WARNS.append("NO-WHY-LINE: intro and practice never say why this matters; add one line ('so you can ...', 'on Friday's test')")
 
 TRAIT = re.compile(r"\b(smart|genius|gifted|clever|brilliant|a natural)\b", re.I)
 
