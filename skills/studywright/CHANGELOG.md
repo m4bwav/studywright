@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.0 (2026-11-29)
+- `sw.py check` (new `check_elaborate`): optional per-question `elaborate` (one line connecting the right answer to something the student already knows, shown after a correct answer on a concept or rule item, distinct from `hook`); fails on a non-string or empty value. SKILL.md and learning-design.md document the key. `scripts/test_sw_books3.py`.
+- learning-design.md: the Interleaving row now names the Kornell and Bjork art-style study as a second, more concrete citation.
+- `sw.py records` (new `check_warmup`): WARN WARMUP-OVER-4 when a filed record's day-2 warm-up list (its first-try misses, served first next session) runs past about 4 items, citing Cowan 2001 beside the already-used Miller 7+-2. `scripts/test_sw_books3.py`, 7 tests.
+- because: Ahrens, How to Take Smart Notes, ch. 9.5, 11.3-11.4.
+
 ## 0.22.0 (2026-11-29)
 - `sw.py check` (new `check_purpose`): WARN VAGUE-PRACTICE when `practice` is three words or fewer; WARN NO-WHY-LINE when neither `intro` nor `practice` says why the run matters. `scripts/test_sw_purpose.py`, 4 tests. The states-of-matter sample intro gained a why line so samples stay warning-free.
 - SKILL.md: `practice` worded as a next action; lesson `intro` names doing vs done.

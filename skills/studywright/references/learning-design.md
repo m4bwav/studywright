@@ -9,7 +9,7 @@ Rules the engine and decks follow, with the evidence base they come from. Check 
 | A miss comes back 3 items later, until right | requeue in `answer()` | Spacing and successive relearning (Rawson & Dunlosky) |
 | Typed recall as well as multiple choice | `type` questions | Generation effect; recall is harder and more durable than recognition |
 | Distractors are real misconceptions | deck writing | MC with competitive lures can still drive retrieval (Little & Bjork) |
-| Mix topics (shuffled order) | `shuffle` of the queue | Interleaving |
+| Mix topics (shuffled order) | `shuffle` of the queue | Interleaving; a named study, mixed art styles over blocked practice, for classifying new unseen paintings (Kornell and Bjork, via Ahrens, How to Take Smart Notes, ch. 11.3-11.4) |
 | No lives, no game over; streak is the only thing lost | HUD | Low-stakes testing keeps anxiety down; failure must stay cheap |
 | Rewards attach to correct answers and progress, are visible and immediate | XP, levels, gold streak blocks, tower, sounds | Game feedback loops (juice) for motivation; keep extrinsic rewards light so they do not crowd out the learning |
 | End with a review list of first-try misses, with answers | finish screen | Points study time at what is not known yet |
@@ -23,6 +23,7 @@ Rules the engine and decks follow, with the evidence base they come from. Check 
 ## Built in 0.5.0
 
 - Day-2 warm-up: each finish stores that run's first-try misses per deck; the next run serves them first and the title screen says so.
+- Day-2 warm-up list size: Cowan's narrower working-memory estimate, about four items rather than Miller's 7+-2, fits a short list shown mid-game better. `sw.py records` warns WARMUP-OVER-4 when a filed record's day-2 warm-up list runs past about 4 items, so a big miss list gets split into a follow-up deck instead of swamping the next title screen (Ahrens, How to Take Smart Notes, ch. 9.5; Cowan 2001).
 - Boss round: after the main run, first-try misses come back once more, each on a timer (20 s choice, 30 s typed). Retrieval under light pressure; +15 XP per hit, no requeue, score unchanged, result in the record as `boss`. Skippable.
 - Read-aloud: a "Read it to me" button speaks the question and the choices in on-screen order (speechSynthesis).
 
@@ -59,6 +60,7 @@ Retrieval practice tests what is stored; these help store a hard bare fact in th
 - Gist before verbatim: test the meaning first; ask for exact wording only where the wording is the point (a definition, an assigned poem). For a poem or speech, one image per line or point, and lean on the rhyme and rhythm it already has (ch. 6).
 - Chunking needs the pattern already known: teach the rule before a long sequence that uses it (ch. 3).
 - Source: Joshua Foer, Moonwalking with Einstein (2011), ch. 2, 3, 5, 6. A journalist's account; the method is well supported for lists and ordered items, less for understanding. Book rules, unverified by a play test, except the hook warning.
+- Elaborate: connecting the right answer to something already known is reported as a stronger learning method than rote repetition (Ahrens, How to Take Smart Notes, ch. 11.3; McDaniel and Donnelly 1996). Optional per-question key `elaborate` (one line: why or how this connects to something the student already knows), shown after a correct answer on a concept or rule item, distinct from `hook` (shown after a miss, for bare facts). `sw.py check` fails a non-string or empty value. Showing it in game.html is not built yet.
 
 ## Illusions of knowing, try-first and cumulative review (Make It Stick)
 
