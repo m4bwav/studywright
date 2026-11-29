@@ -13,3 +13,5 @@ Script: `python scripts/test_sw_names.py` (reward-name lint in `sw.py check` and
 Script: `python scripts/test_sw_reuse.py` (misconception reuse, pairs, why follow-up, predict items in `sw.py check`). Passed 2026-11-21.
 
 Script: `python scripts/test_sw_glossary.py` (glossary match logic, its JS twin under node, glossary check rules, cross-deck missing-term warning). Headless Chrome probe of the built states-of-matter sample (cards, viewport clamp, register switch). Passed 2026-11-21.
+
+Script: `python scripts/test_sw_purpose.py` (VAGUE-PRACTICE and NO-WHY-LINE in `sw.py check`). Passed 2026-11-29.

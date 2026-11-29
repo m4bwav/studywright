@@ -190,3 +190,17 @@ Any adaptive feature is written as three lines before it is built: what the game
 - Hold the miss feedback about 2.2 s with input locked, and after praise gate the advance for about 1.2 s, so a mashed key cannot skip either the reason or the praise.
 - Co-play for mixed ages on one screen (adds to the co-play idea above): give the reader and the pre-reader different jobs, with idle hints after about 9-13 s for the pre-reader and about 30 s for the reader.
 - Source: one open-source kids' word game played headless and timed (harvest notes, 2026-11-20). Numbers from that game, not yet play-tested here.
+
+## Next actions, purpose and reward gates (GTD for Teens, Newport, Pink; 2026-11-29)
+
+- Word the `practice` line as a next action: the specific skill and the form of practice, not a subject label. A concrete next step gets started where a vague label stalls (Allen, Getting Things Done for Teens, next actions). `sw.py check` warns VAGUE-PRACTICE.
+- Lesson intros name two things apart: what doing looks like (the next practice step) and what done looks like (the mastery bar that ends it), so the child knows where the stopping point is (same book, its project-clarifying questions).
+- Building a deck and playing it are separate sittings by design: the adult or agent organizes the material, the child only recalls. Newport warns against organizing and reviewing in the same session (How to Become a Straight-A Student, ch. 2); a child-written question round is its own activity, not mixed into a recall run.
+- Promise XP up front only for drill (recall, facts, spelling, computation). For open-ended items (explain in your own words, design, write) make no advance offer; any reward comes after, unannounced, as an acknowledgment (Pink, Drive, ch. 2 and 2A). This sharpens the crowding-out line above with a rule for when the offer is made.
+- Every deck states why it matters in one line in the `intro` or `practice` (Pink, ch. 6 homework test). `sw.py check` warns NO-WHY-LINE.
+- Homework test before handing a deck over (Pink, ch. 2A and the toolkit), a manual checklist:
+  - [ ] Choice: the child picks something real (order of topics, hint or no hint, mode), not just the answer.
+  - [ ] Stretch: some items sit just past what the child can already do; it is not a repeat of mastered items.
+  - [ ] Purpose: the why line exists and is in words the child would use.
+- Tier tracks the child, not the sheet: set or move `tier` 1-3 from the child's recent first-try results (records, delayed retests), so the run stays in the zone of clear goals, instant feedback and a challenge matched to skill (Pink, ch. 5, flow). A topic cleared on first try moves up a tier next time; one missed twice moves down.
+- Sources: Allen, Getting Things Done for Teens (2018); Newport, How to Become a Straight-A Student (2006), ch. 2; Pink, Drive (2009), ch. 2, 2A, 5, 6. Book rules, unverified by a play test, except the two check warnings.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.0 (2026-11-29)
+- `sw.py check` (new `check_purpose`): WARN VAGUE-PRACTICE when `practice` is three words or fewer; WARN NO-WHY-LINE when neither `intro` nor `practice` says why the run matters. `scripts/test_sw_purpose.py`, 4 tests. The states-of-matter sample intro gained a why line so samples stay warning-free.
+- SKILL.md: `practice` worded as a next action; lesson `intro` names doing vs done.
+- learning-design.md: new section with build and play as separate sittings, XP promised up front only for drill, the homework test checklist (choice, stretch, purpose), and tier set from the child's results.
+- because: Allen, Getting Things Done for Teens; Newport, How to Become a Straight-A Student, ch. 2; Pink, Drive, ch. 2, 2A, 5, 6.
+
 ## 0.21.1 (2026-11-27)
 - The notes prompt every game hands back now says to add a log event file in ai-docs/log/ instead of editing ai-docs/log.md; AGENTS.md points at ai-docs/log/.
 - because: everlast 0.8.0 made the project log one file per event, so open PRs stop conflicting on a shared log.md.
