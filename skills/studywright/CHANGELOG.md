@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.24.0 (2026-11-29)
+- `sw.py check` (new `check_explain_praise`): WARN FEEDBACK-MIXED-PRAISE when an `explain` line carries praise ('great job', 'well done'); the reason stays task feedback. `scripts/test_sw_books4.py`, 3 tests.
+- learning-design.md: new section with a 1-2 day / week / month retest ladder, early first quiz, sleep tip, break and leave-and-return rules (not yet in game.html), no learning-style tailoring, compare-cases concept items, hide topic labels in mixed review, feedback levels, and "I can" success criteria.
+- because: Carey, How We Learn, ch. 4, 5, 10; Willingham, Why Don't Students Like School, ch. 4, 5, 7; Oakley, Learning How to Learn, ch. 2, 3, 15; Oakley et al., Uncommon Sense Teaching, ch. 3, 4, 6; Hattie, Visible Learning for Teachers, ch. 4, 7.
+
 ## 0.23.0 (2026-11-29)
 - `sw.py check` (new `check_elaborate`): optional per-question `elaborate` (one line connecting the right answer to something the student already knows, shown after a correct answer on a concept or rule item, distinct from `hook`); fails on a non-string or empty value. SKILL.md and learning-design.md document the key. `scripts/test_sw_books3.py`.
 - learning-design.md: the Interleaving row now names the Kornell and Bjork art-style study as a second, more concrete citation.

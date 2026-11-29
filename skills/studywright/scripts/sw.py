@@ -121,6 +121,7 @@ def check(deck):
     errs += check_reuse(deck)
     errs += check_glossary(deck)
     check_praise(deck)
+    check_explain_praise(deck)
     check_purpose(deck)
     return errs
 
@@ -345,6 +346,19 @@ def check_purpose(deck):
         WARNS.append("NO-WHY-LINE: intro and practice never say why this matters; add one line ('so you can ...', 'on Friday's test')")
 
 TRAIT = re.compile(r"\b(smart|genius|gifted|clever|brilliant|a natural)\b", re.I)
+
+
+PRAISE = re.compile(r"\b(great job|good job|well done|nice work|awesome|amazing|way to go|you got it|nailed it)\b", re.I)
+
+
+def check_explain_praise(deck):
+    """WARN FEEDBACK-MIXED-PRAISE when an `explain` line carries praise: the reason is task
+    feedback, and praise mixed into it dilutes it (Hattie, Visible Learning for Teachers, ch. 7).
+    Praise belongs in `win`, kept short and separate."""
+    for i, q in enumerate(deck.get("questions", []), 1):
+        m = PRAISE.search(q["explain"]) if isinstance(q.get("explain"), str) else None
+        if m:
+            WARNS.append(f"FEEDBACK-MIXED-PRAISE q{i}.explain: '{m.group(0)}' in the reason; keep explain to the why and put praise in win")
 
 
 def check_praise(deck):

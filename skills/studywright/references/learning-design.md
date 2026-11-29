@@ -206,3 +206,17 @@ Any adaptive feature is written as three lines before it is built: what the game
   - [ ] Purpose: the why line exists and is in words the child would use.
 - Tier tracks the child, not the sheet: set or move `tier` 1-3 from the child's recent first-try results (records, delayed retests), so the run stays in the zone of clear goals, instant feedback and a challenge matched to skill (Pink, ch. 5, flow). A topic cleared on first try moves up a tier next time; one missed twice moves down.
 - Sources: Allen, Getting Things Done for Teens (2018); Newport, How to Become a Straight-A Student (2006), ch. 2; Pink, Drive (2009), ch. 2, 2A, 5, 6. Book rules, unverified by a play test, except the two check warnings.
+
+## Retest ladder, sleep, breaks, styles and feedback levels (Carey, Willingham, Oakley, Hattie; 2026-11-29)
+
+- Delayed-retest ladder: after a deck is mastered, retest about 1-2 days later, then about a week, then about a month, relearning to mastery each time (Carey, How We Learn, ch. 4). This gives "days later" a schedule.
+- First quiz early: run the first recall round soon after the sheet is read, not after a long reread (Carey, ch. 5).
+- Sleep tip for the parent: study in the evening, retest the next morning; the last review before a test goes the evening before (Carey, ch. 10). One lab result, adults.
+- Breaks: after about 15 items or minutes (about 5 for young children) offer a skippable break card and resume with no penalty (Oakley, Learning How to Learn, ch. 2-3; Oakley et al., Uncommon Sense Teaching, ch. 3-4). Not yet built in game.html.
+- Leave and return: a hard typed or boss item may be sent 3-4 places down without counting a miss; homework starts with a short look at the hardest item, then switches to easy ones (Oakley, ch. 15; Uncommon Sense Teaching, ch. 4). Not yet built in game.html.
+- No learning-style tailoring: never split decks into visual, auditory or kinesthetic versions; read-aloud and heroes are preferences, not style matching (Willingham, Why Don't Students Like School, ch. 7).
+- Concept items: ask "what do these 2-3 different cases share?" and "make your own example" instead of reciting a definition (Willingham, ch. 4, which says it is not tested much; Uncommon Sense Teaching, ch. 6).
+- Mixed review should not show the topic label on screen, so the child has to pick the method (Willingham, ch. 5). Manual rule for now.
+- Feedback levels: `explain` gives the task reason; a strategy line (how to check, which rule) may follow; after repeat misses, prompt a self-check. On a miss caught by a tagged misconception, name the held idea and why it fails before the rule. Report progress against the goal and the child's own earlier runs, never other children. Keep praise out of the reason: `sw.py check` warns FEEDBACK-MIXED-PRAISE (Hattie, Visible Learning for Teachers, ch. 7). Hattie finds praise adds little to learning, so keep any `win` praise short and separate from the reason.
+- Success criterion: each deck's `objectives` can be shown to the child as an "I can ..." line on the title screen (Hattie, ch. 4 and 7). Not yet built.
+- Sources: Carey, How We Learn (2014); Willingham, Why Don't Students Like School (2009); Oakley, Learning How to Learn (2018); Oakley, Rogowsky and Sejnowski, Uncommon Sense Teaching (2021); Hattie, Visible Learning for Teachers (2012). Book rules, unverified by a play test, except the check warning.
