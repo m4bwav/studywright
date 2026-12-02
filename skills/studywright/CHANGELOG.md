@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.25.0 (2026-12-01)
+- `sw.py toworld DECK.json OUT.json [--hall-topic T] [--hall-name N] [--boss guardian|king|queen]`: turns a checked quest deck into a studyquest world deck draft. One region per topic in sheet order (split at 20, padded to 5 open regions), then a walled hall (the tower) holding the last topic, locked by every open key but one, so `sq.py check` passes as written. `why` becomes an extra mc variant and `hook`/`elaborate` are appended to `explain`, since the world engine has none of the three. `scripts/test_sw_toworld.py`, 5 tests.
+- because: writing a 30-item study-guide deck that had to become a studyquest map with a tower meant hand-copying every question into regions; the world engine also silently dropped `why`.
+
 ## 0.24.0 (2026-11-29)
 - `sw.py check` (new `check_explain_praise`): WARN FEEDBACK-MIXED-PRAISE when an `explain` line carries praise ('great job', 'well done'); the reason stays task feedback. `scripts/test_sw_books4.py`, 3 tests.
 - learning-design.md: new section with a 1-2 day / week / month retest ladder, early first quiz, sleep tip, break and leave-and-return rules (not yet in game.html), no learning-style tailoring, compare-cases concept items, hide topic labels in mixed review, feedback levels, and "I can" success criteria.

@@ -57,7 +57,7 @@ A deck with `"mode": "lesson"` builds from `templates/lesson.html`: worked examp
 
 ## The open-world game moved out
 
-World mode (open world, shared land, keys, merchants, `order` questions and pictures) left this plugin on 2026-11-12 and lives on as the game studyquest. `SW check` rejects a deck with `"mode": "world"`. What that build taught about learning games is kept in [references/learning-design.md](references/learning-design.md).
+World mode (open world, shared land, keys, merchants, `order` questions and pictures) left this plugin on 2026-11-12 and lives on as the game studyquest. `SW check` rejects a deck with `"mode": "world"`. To send a deck there (a parent asks for a map, a tower or 40+ items), write and check it here as a quest deck, then `SW toworld decks/<slug>.json <studyquest>/decks/<slug>.json [--hall-name "Tower of X"] [--hall-topic T]`: one region per topic, the last topic (or `--hall-topic`) in a walled hall that is the tower. Then rename regions, pick biomes, write signposts from the sheet, turn timelines into `order` items, and run studyquest's `sq.py check`, `build`, `reach_test.py <slug>` and `sq.py tour <slug>`. What that build taught about learning games is kept in [references/learning-design.md](references/learning-design.md).
 
 ## Learning design (why the engine works this way)
 

@@ -5,6 +5,9 @@
   sw.py build DECK.json OUT.html   validate, then write a standalone game page
   sw.py names [FILE ...]           lint feat, badge and title names in engine files
                                    (default: templates/*.html and kit.js)
+  sw.py toworld DECK.json OUT.json [--hall-topic T] [--hall-name N] [--boss guardian|king|queen]
+        turn a checked quest deck into a studyquest world deck draft: one region per
+        topic, then a walled hall (a tower) holding the last topic (or --hall-topic)
   sw.py records [--from DIR] [--to DIR]
         file the studywright-*.json records the games save (default from
         ~/Downloads) into DIR/<deck>/ as JSON + Markdown and rebuild DIR/INDEX.md,
@@ -532,9 +535,113 @@ def records(argv):
     return 0
 
 
+WORLD_BIOMES = ["town", "wild", "lab", "forest", "mill", "farm", "ranch", "cave", "desert", "kennel", "hive"]
+WORLD_MAX_SITES = 20  # studyquest: 1 to 20 questions per region
+WORLD_MIN_OPEN = 5    # studyquest: a walled region must be 6th or later
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-") or "region"
+
+
+def fold_quest_keys(q):
+    """studyquest's world engine has no why/hook/elaborate: keep their teaching.
+    why -> one more mc variant (the reason gets asked when the item returns);
+    hook and elaborate -> appended to explain (shown after every answer)."""
+    q = dict(q)
+    why = q.pop("why", None)
+    if isinstance(why, dict) and why.get("choices"):
+        q["variants"] = list(q.get("variants", [])) + [{"q": why.get("q", "Why?"), "choices": why["choices"],
+                                                         "answer": why.get("answer", 0),
+                                                         "explain": why.get("explain", q.get("explain", ""))}]
+    for k, lead in (("hook", "Memory hook: "), ("elaborate", "")):
+        v = q.pop(k, None)
+        if isinstance(v, str) and v.strip():
+            q["explain"] = (q.get("explain", "") + " " + lead + v.strip()).strip()
+    return q
+
+
+def to_world(deck, hall_topic=None, hall_name=None, boss="guardian"):
+    """A checked quest deck -> a studyquest world deck draft: one region per topic (in
+    sheet order, split at 20), padded to 5 open regions, then a walled hall ("tower")
+    holding hall_topic (default: the last topic), locked by every open region's key but one."""
+    qs = [fold_quest_keys(q) for q in deck["questions"]]
+    topics = list(dict.fromkeys(q.get("topic", "Questions") for q in qs))
+    hall_topic = hall_topic or topics[-1]
+    if hall_topic not in topics:
+        raise ValueError(f"hall topic '{hall_topic}' is not a topic in the deck (topics: {', '.join(topics)})")
+    if len(topics) < 2:
+        raise ValueError("need 2+ topics: one or more for the open land, one for the hall")
+    groups = []
+    for t in topics:
+        if t == hall_topic:
+            continue
+        g = [q for q in qs if q.get("topic", "Questions") == t]
+        for i in range(0, len(g), WORLD_MAX_SITES):
+            groups.append([t, g[i:i + WORLD_MAX_SITES]])
+    while len(groups) < WORLD_MIN_OPEN:
+        big = max(range(len(groups)), key=lambda i: len(groups[i][1]))
+        t, g = groups[big]
+        if len(g) < 2:
+            raise ValueError(f"too few questions outside the hall to fill {WORLD_MIN_OPEN} regions")
+        h = len(g) // 2
+        groups[big:big + 1] = [[t, g[:h]], [t + " II", g[h:]]]
+    if len(groups) > 8:
+        raise ValueError(f"{len(groups)} open regions; studyquest has room for 8 plus the hall: merge topics")
+    hall_qs = [q for q in qs if q.get("topic", "Questions") == hall_topic]
+    if len(hall_qs) > WORLD_MAX_SITES:
+        raise ValueError(f"hall topic has {len(hall_qs)} questions; the hall holds {WORLD_MAX_SITES}")
+    regions, out_qs, used = [], [], set()
+    for i, (t, g) in enumerate(groups):
+        rid = slug(t)
+        while rid in used:
+            rid += "-2"
+        used.add(rid)
+        regions.append({"id": rid, "name": t, "biome": WORLD_BIOMES[i % len(WORLD_BIOMES)],
+                        "teach": [q["explain"] for q in g[:3]]})
+        out_qs += [{"r": rid, **q} for q in g]
+    hid = slug(hall_name or "tower")
+    while hid in used:
+        hid += "-2"
+    regions.append({"id": hid, "name": hall_name or f"Tower of {hall_topic}", "biome": "hall",
+                    "walls": True, "locked": len(groups) - 1, "hall": True, "boss": boss,
+                    "teach": [q["explain"] for q in hall_qs[:3]]})
+    out_qs += [{"r": hid, **q} for q in hall_qs]
+    out = {k: v for k, v in deck.items() if k != "questions"}
+    out["mode"] = "world"
+    out["regions"] = regions
+    out["questions"] = out_qs
+    return out
+
+
+def toworld(argv):
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    opt = lambda k: argv[argv.index(k) + 1] if k in argv else None
+    deck = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
+    errs = check(deck)
+    for e in errs:
+        print("ERROR", e)
+    if errs:
+        return 1
+    try:
+        out = to_world(deck, opt("--hall-topic"), opt("--hall-name"), opt("--boss") or "guardian")
+    except ValueError as e:
+        print("ERROR", e)
+        return 1
+    Path(argv[1]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"wrote {argv[1]}: {len(out['regions'])} regions, {len(out['questions'])} questions; "
+          "now rename regions, pick biomes, write each signpost's teach lines from the sheet, "
+          "then run studyquest's `python tools/sq.py check` and `build`")
+    return 0
+
+
 def main(argv):
     if argv and argv[0] == "records":
         return records(argv[1:])
+    if argv and argv[0] == "toworld":
+        return toworld(argv[1:])
     if argv and argv[0] == "names":
         return names(argv[1:])
     if len(argv) < 2 or argv[0] not in ("check", "build"):
