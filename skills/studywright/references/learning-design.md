@@ -157,6 +157,12 @@ Any adaptive feature is written as three lines before it is built: what the game
 - Only a grown-up can extend it (a PIN set on first use: questions a day, No limit, +15 today). A deck may set its own default.
 - Built and tested in studyquest (`session` deck key, tools/session_test.py); not yet confirmed by a second play test.
 
+## No refights: a missed question moves on (studyquest play test, 2026-12-02)
+
+- A child who misses a creature's question and must fight the same creature again from full health feels stuck ("I can never beat it"). Two fixes: damage already dealt carries over, and the missed question moves to a different creature, so a retry looks and feels new while the item itself returns (in new words, as before).
+- Never let the same foe kind sit next to itself: cycle a region's creatures through the biome's whole list before repeating; repeats elsewhere in a deck get a name prefix.
+- Built and tested in studyquest (tools/norefight_test.py); not yet confirmed by a second play test.
+
 ## Ideas not built yet
 
 - World mode (now in studyquest): selling back, region labels for other decks on the map.
