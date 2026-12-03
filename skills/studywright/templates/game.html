@@ -228,7 +228,14 @@ function importHero(){const i=document.createElement('input');i.type='file';i.ac
 function bossIntro(){const n=S.firstMiss.size;app.innerHTML=hud()+`<div class="card boss"><h1>👹 Boss of ${esc(REALM.name)}!</h1><p>The boss knows the ${n} question${n>1?'s':''} that tripped you up. Beat each one before the timer runs out. Every hit is +15 bonus XP.</p><p class="small">Misses here do not change your score. They just go on the review list.</p><div class="row"><button class="go" id="fight">Fight! ⚔️</button><button id="skip">Skip the boss</button></div></div>`;
  document.getElementById('fight').onclick=()=>{S.boss={max:n,hits:0,list:[...S.firstMiss]};S.queue=shuffle([...S.firstMiss]);Sound.lvl();next()};document.getElementById('skip').onclick=()=>{S.boss={max:n,hits:0,list:[...S.firstMiss],skipped:true};finish()}}
 const BOSS_SECS=q=>q.type==='type'?30:20;
-function next(){duoTurn();const h=H.cur();if(h.picks>0)return levelUp();if(!S.queue.length){if(S.boss)return finish();if(S.firstMiss.size)return bossIntro();return finish()}const e=S.queue[0];const it=itemOf(e);const qi=it.qi,q=it.q;if(!it.step)S.asks[qi]=(S.asks[qi]||0)+1;const C=chal(qi);
+// session budget (deck 'session', 5-200 questions a day across every studywright game; off when absent).
+// harvestwright: sq-session-budget https://github.com/m4bwav/studyquest/pull/147 tier - 2026-12-03
+const Budget={key:'studywright:session',max:DECK.session||0,today(){return new Date().toLocaleDateString('en-CA')},
+ get(){const v=store.get(this.key);return v&&v.day===this.today()?v.n:0},add(){if(this.max)store.set(this.key,{day:this.today(),n:this.get()+1})},
+ over(){return this.max>0&&this.get()>=this.max},
+ card(){app.innerHTML=`<div class="card" id="card"><h2>🌙 A good place to stop</h2><p>That is ${this.get()} questions today, the most this game plans for one day. Everything so far is saved. Your brain keeps sorting what you practised while you rest and sleep, so tomorrow it comes back stronger.</p><button id="bstop">Stop here and save</button> <button id="bgo" class="small">Keep going a bit</button></div>`;
+  document.getElementById('bstop').onclick=()=>{S.budgetStop=true;finish()};document.getElementById('bgo').onclick=()=>{S.pastBudget=true;next()}}};
+function next(){duoTurn();const h=H.cur();if(h.picks>0)return levelUp();if(!S.queue.length){if(S.boss)return finish();if(S.firstMiss.size)return bossIntro();return finish()}const e=S.queue[0];if(typeof e==='number'&&!S.boss&&!S.pastBudget&&Budget.over())return Budget.card();const it=itemOf(e);const qi=it.qi,q=it.q;if(!it.step)S.asks[qi]=(S.asks[qi]||0)+1;const C=chal(qi);
  let body='';
  if(q.type==='type'){body=`<input type="text" id="ans" autocomplete="off" placeholder="Type your answer"><div class="row"><button class="go" id="check">Check</button></div>`}
  else{const order=shuffle(q.choices.map((c,i)=>i));body=`<div class="choices">${order.map((i,k)=>`<button data-i="${i}">${String.fromCharCode(65+k)}. ${q.choices[i]}</button>`).join('')}</div>${hasFeat(h,'keen')&&!S.keen&&!it.step&&q.choices.length>2?'<div class="row"><button id="keen">🔍 Keen Eye: strike a wrong choice (once per quest)</button></div>':''}`}
@@ -247,7 +254,7 @@ function answer(it,ok,given){clearInterval(S.tick);if(S.answeredNow===it)return;
  else if(it.step){(S.steps[qi]=S.steps[qi]||[]).push({k:it.k,given:String(given),ok});
   if(ok){const gain=5;S.xp+=gain;const L0=heroLvl(h);h.xp+=gain;h.picks+=heroLvl(h)-L0;h.inv.gold+=1;fx=['+'+gain+' XP','+1 🪙'];Sound.ok()}else{Sound.no();fx=['no harm: steps are practice']}
   H.put(h);tail=ok?'<p class="small">Good. Put the pieces together: the full question comes back soon.</p>':'<p class="small">Now you know this piece. The full question comes back soon.</p>'}
- else{S.answered++;
+ else{S.answered++;Budget.add();
  const first=!S.seen.has(qi);S.seen.add(qi);if(S.duo){const P=S.duo.p[h.id];P.asked++;if(ok){P.right++;if(first)P.first++}S.duo.turn++}(S.log[qi]=S.log[qi]||[]).push({q:q.q,given:String(given),ok});
  if(ok){S.correct++;S.streak++;S.best=Math.max(S.best,S.streak);if(DECK.questions[qi].why&&!S.whyOk.has(qi)&&!boss)S.queue.unshift({p:qi,w:1});else S.mastered.add(qi);const gold=S.streak>=goldAt();
   const a=h.areas[STAT]=h.areas[STAT]||{use:0,train:0};const before=area(h,STAT).lvl;a.use++;
@@ -273,7 +280,7 @@ function levelUp(){const h=H.cur();const opts=[{k:'train',label:`+1 ${esc(STAT)}
 const stamp=()=>new Date().toISOString().slice(0,16).replace(/[:T]/g,'-');
 function download(name,obj){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,1)],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}}
 function record(score){const h=H.cur();return{studywright_record:1,deck:DECK.id,title:DECK.title,subject:DECK.subject,area:STAT,follows:DECK.follows||null,started:S.started,finished:new Date().toISOString(),
- score_first_try:score,best_streak:S.best,answers:S.answered,questions_total:DECK.questions.length,run_xp:S.xp,duo:S.duo?S.duo.ids.map(id=>{const x=H.all().list.find(h=>h.id===id);return{id,name:x?x.name:'',...S.duo.p[id]}}):null,boss:S.boss?{questions:S.boss.max,hits:S.boss.hits,skipped:!!S.boss.skipped}:null,
+ score_first_try:score,best_streak:S.best,answers:S.answered,questions_total:DECK.questions.length,stopped_at_budget:!!S.budgetStop,run_xp:S.xp,duo:S.duo?S.duo.ids.map(id=>{const x=H.all().list.find(h=>h.id===id);return{id,name:x?x.name:'',...S.duo.p[id]}}):null,boss:S.boss?{questions:S.boss.max,hits:S.boss.hits,skipped:!!S.boss.skipped}:null,
  hero:JSON.parse(JSON.stringify(h)),
  lucky_guesses:[...S.lucky].map(i=>DECK.questions[i].review||DECK.questions[i].q),first_try_misses:[...S.firstMiss].map(i=>{const q=DECK.questions[i];return{n:i+1,topic:q.topic||'',q:q.q,answer:q.type==='type'?q.accept[0]:q.choices[q.answer],tries:S.log[i]}}),
  items:DECK.questions.map((q,i)=>({n:i+1,topic:q.topic||'',tries:(S.log[i]||[]).length,first_ok:!!(S.log[i]&&S.log[i][0].ok)}))}}

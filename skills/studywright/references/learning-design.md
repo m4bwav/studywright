@@ -156,6 +156,7 @@ Any adaptive feature is written as three lines before it is built: what the game
 - At the budget, a calm card says it is a good place to stop, that everything is saved and why rest helps; the game saves and goes to the title. Hold back only the first question of an encounter, never cut a battle in half.
 - Only a grown-up can extend it (a PIN set on first use: questions a day, No limit, +15 today). A deck may set its own default.
 - Built and tested in studyquest (`session` deck key, tools/session_test.py); not yet confirmed by a second play test.
+- Quest engine (2026-12-03): opt-in deck key `session` (5 to 200) shows the same calm card before a new question once today's count across every studywright game reaches it; the child picks stop and save or keep going (no grown-up PIN in the quest engine). `sw.py check` validates the range; `scripts/verify_session.js` measures the stop point.
 
 ## No refights: a missed question moves on (studyquest play test, 2026-12-02)
 
@@ -164,6 +165,8 @@ Any adaptive feature is written as three lines before it is built: what the game
 - Built and tested in studyquest (tools/norefight_test.py); not yet confirmed by a second play test.
 
 ## Ideas not built yet
+
+- Match questions that teach by deduction (studyquest PR 118, 2026-11): pair new words with meanings, gated until the words they build on are mastered, all-or-nothing with count-only feedback ("3 of 5 right"), shuffled again on retry, and a gloss of terms already confirmed. The child works out a meaning from words met earlier instead of recalling it. Needs a mastery gate the quest engine lacks (it is built in studyquest's world engine); a quest-engine `match` kind would need the gate per topic first.
 
 - World mode (now in studyquest): selling back, region labels for other decks on the map.
 

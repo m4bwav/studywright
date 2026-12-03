@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """studywright CLI (standard library only).
 
-  sw.py check DECK.json            validate a deck
+  sw.py check DECK.json            validate a deck (prints standards coverage when coded)
   sw.py build DECK.json OUT.html   validate, then write a standalone game page
   sw.py names [FILE ...]           lint feat, badge and title names in engine files
                                    (default: templates/*.html and kit.js)
@@ -119,6 +119,8 @@ def check(deck):
                     errs.append(f"{tag}.{k}{j}: needs 'q'")
                 errs += check_item(sub, f"{tag}.{k}{j}")
     errs += check_objectives(deck)
+    errs += check_standards(deck)
+    errs += check_session(deck)
     errs += check_hooks(deck)
     errs += check_elaborate(deck)
     errs += check_reuse(deck)
@@ -431,6 +433,66 @@ def names(argv):
     return 0
 
 
+STD_CODE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.()/: -]{0,39}$")
+
+
+def std_codes(v):
+    """A 'standards' value: one string of comma-separated codes or a list of codes. None if malformed."""
+    if isinstance(v, str):
+        v = v.split(",")
+    if not isinstance(v, list) or not all(isinstance(c, str) for c in v):
+        return None
+    return [c.strip() for c in v]
+
+
+def check_standards(deck):
+    """Optional 'standards' (state or national standard codes such as '7.13(D)' or 'CCSS.MATH.7.RP.A.2'):
+    a deck default, replaced per question by the question's own key. The game ignores it; a grade
+    tracker can copy it onto skills. Fails on an empty or malformed code or a code repeated in one
+    value; WARN STANDARDS-PARTIAL when questions carry codes, the deck has no default and some have
+    none. Sets deck['_std'] = (codes, covered, total) for the summary line.
+    harvestwright: sq-teks https://github.com/m4bwav/studyquest/pull/145 tier - 2026-12-03"""
+    errs, used = [], set()
+
+    def read(v, tag):
+        cs = std_codes(v)
+        if cs is None:
+            errs.append(f"{tag}: 'standards' must be a string of comma-separated codes or a list of strings")
+            return []
+        for c in cs:
+            if not STD_CODE.match(c):
+                errs.append(f"{tag}: standards code {c!r} is empty or malformed (letters, digits, . ( ) - / : only)")
+        dup = sorted({c for c in cs if cs.count(c) > 1})
+        if dup:
+            errs.append(f"{tag}: standards code repeated: {', '.join(dup)}")
+        return cs
+
+    qs = deck.get("questions", [])
+    base = read(deck["standards"], "deck") if "standards" in deck else []
+    own = any("standards" in q for q in qs)
+    covered = 0
+    for i, q in enumerate(qs, 1):
+        cs = read(q["standards"], f"q{i}") if "standards" in q else base
+        used.update(cs)
+        covered += bool(cs)
+    if own and not base and covered < len(qs):
+        WARNS.append(f"STANDARDS-PARTIAL: {covered}/{len(qs)} questions carry standards codes and the deck has "
+                     "no default; add a deck 'standards' or code the rest")
+    if base or own:
+        deck["_std"] = (len(used), covered, len(qs))
+    return errs
+
+
+def check_session(deck):
+    """Optional 'session': questions a day before the game suggests stopping (5 to 200), counted per
+    calendar day across every studywright game in the browser, misses included.
+    harvestwright: sq-session-budget https://github.com/m4bwav/studyquest/pull/147 tier - 2026-12-03"""
+    v = deck.get("session")
+    if v is None or (type(v) is int and 5 <= v <= 200):
+        return []
+    return ["'session' must be a whole number of questions a day, 5 to 200 (about 30 is an hour)"]
+
+
 def check_objectives(deck):
     """Optional deck key 'objectives' (list of short strings) and per-question 'objective'.
     Fails when an objective has no question or a question names an unknown objective."""
@@ -663,6 +725,9 @@ def main(argv):
         n = len(deck["questions"])
         topics = sorted({q.get("topic", "") for q in deck["questions"]})
         print(f"ok: {n} questions, topics: {', '.join(topics)}")
+        if "_std" in deck:
+            print("standards: {} codes, {}/{} questions covered".format(*deck["_std"]))
+    deck.pop("_std", None)
     if argv[0] == "build":
         page = (LESSON if lesson else TEMPLATE).read_text(encoding="utf-8")
         data = json.dumps(deck, ensure_ascii=False).replace("</", "<\\/")

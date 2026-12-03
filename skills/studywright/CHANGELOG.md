@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.26.0 (2026-12-03)
+- `sw.py check` (new `check_standards`): optional `standards` codes (deck default, per-question override, a comma string or a list); fails an empty, malformed or repeated code, warns STANDARDS-PARTIAL when only some questions are coded, and prints `standards: N codes, covered/total`. Credit: studyquest PR 145 (TEKS codes on decks), harvest item sq-teks.
+- game.html: opt-in deck `session` (5 to 200 questions a day, counted across every studywright game in the browser, misses in, steps and why follow-ups out): a calm stop card before a new question, stop and save or keep going; the record notes `stopped_at_budget`. `sw.py check` validates the range; `scripts/verify_session.js GAME.html` prints where play stops. Credit: studyquest PR 147, harvest item sq-session-budget.
+- `scripts/test_sw_standards.py`, 6 tests. learning-design.md: quest-engine session note and the match-by-deduction idea (studyquest PR 118).
+- because: the studyquest play test showed long sittings stop teaching, and a grade tracker needs standard codes it can trust; neither had a check here.
+
 ## 0.25.0 (2026-12-01)
 - `sw.py toworld DECK.json OUT.json [--hall-topic T] [--hall-name N] [--boss guardian|king|queen]`: turns a checked quest deck into a studyquest world deck draft. One region per topic in sheet order (split at 20, padded to 5 open regions), then a walled hall (the tower) holding the last topic, locked by every open key but one, so `sq.py check` passes as written. `why` becomes an extra mc variant and `hook`/`elaborate` are appended to `explain`, since the world engine has none of the three. `scripts/test_sw_toworld.py`, 5 tests.
 - because: writing a 30-item study-guide deck that had to become a studyquest map with a tower meant hand-copying every question into regions; the world engine also silently dropped `why`.
