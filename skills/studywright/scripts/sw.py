@@ -14,6 +14,8 @@
         the paper trail agents read before writing the next test (default ./records);
         warns WARMUP-OVER-4 when a filed record's day-2 warm-up list tops about 4 items
 """
+# harvestwright: sq-teks https://github.com/m4bwav/studyquest/pull/145 tier - 2026-12-03 (check_standards)
+# harvestwright: sq-session-budget https://github.com/m4bwav/studyquest/pull/147 tier - 2026-12-03 (check_session)
 import json, re, sys, html
 from pathlib import Path
 
