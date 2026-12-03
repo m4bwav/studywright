@@ -149,6 +149,14 @@ Any adaptive feature is written as three lines before it is built: what the game
 - Questions an AI wrote get a check pass before the child plays: a second read (by the agent against the sheet, or by the parent) that each answer is right, each lure is wrong for a stated reason, and nothing contradicts the sheet. When a fact on the sheet changes, search the deck for every item that uses it.
 - Source: Mangos and Ferraro (eds.), AI and Gamification Technologies for Complex Work Simulation and Training, ch. 3, 6, 7. The book is about adult, mostly military and workplace training; use with children is ours and unverified. Book rules, unverified, except the coverage rule, which `sw.py check` enforces.
 
+## Session budget: about 30 questions a day (studyquest play test, 2026-12-02)
+
+- A world deck of 30-90 questions is several hours; a child who plays it in one sitting tires and stops learning, and the parent saw that in a play test. Plan for about 25-35 questions an hour and stop there.
+- Count per calendar day across every deck, not per deck: the hour belongs to the child, so switching decks must not reset it. Misses count; break-it-into-steps practice does not.
+- At the budget, a calm card says it is a good place to stop, that everything is saved and why rest helps; the game saves and goes to the title. Hold back only the first question of an encounter, never cut a battle in half.
+- Only a grown-up can extend it (a PIN set on first use: questions a day, No limit, +15 today). A deck may set its own default.
+- Built and tested in studyquest (`session` deck key, tools/session_test.py); not yet confirmed by a second play test.
+
 ## Ideas not built yet
 
 - World mode (now in studyquest): selling back, region labels for other decks on the map.
