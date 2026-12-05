@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.28.0 (2026-12-05)
+- game.html hides the topic label (header and opening scene line) until feedback when a deck has 2+ topics, then shows "Topic: X" with the answer (LABEL-LEAK). Checked headless in Edge on the states-of-matter sample: before the answer the header shows only the realm; after, "Topic: Heat and particles"; no page errors. Single-topic decks unchanged.
+- because: Willingham, Outsmart Your Brain (2023), ch. 6: a topic label or fixed grouping cues which idea to use, a cue the real test will not give. Considered and dropped: a `sw.py check` lint for a question naming its own topic; on studyquest's decks 1 of about 20 hits was a real leak (the rest were instruction topics like "Classify it", "Word bank", or data like a formula).
+- Still open: skip-when-stuck button, hardest-step retest by subgoal label, overlearning (one more correct after the fix), mistake-type choices in the wrapper.
+
 ## 0.27.0 (2026-12-05)
 - `sw.py check` warns COMPARE-ITEM when a deck spans 2+ topics and no question asks which idea fits or how two differ (wording or `"compare": true`). `scripts/test_sw_compare.py`, 6 tests; held-out check on 18 studyquest decks and 6 tricky decks: 0 wrong after the fix; the states-of-matter sample tags its which-change question.
 - because: Oakley, A Mind for Numbers (2014), ch. 4: picking the method is what interleaving teaches; the shuffle mixed topics but nothing made the child choose. Considered and dropped: a same-topic-run lint (the queue is shuffled at play time).
