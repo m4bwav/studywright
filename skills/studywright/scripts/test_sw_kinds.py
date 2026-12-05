@@ -24,6 +24,19 @@ def test_kind_on_answer_fails():
 def test_type_item_fails():
     assert sw.check_item({"q": "x", "type": "type", "accept": ["a"], "kinds": []}, "q1")
 
+def test_kinds_edge_cases():
+    assert sw.check_item({**Q, "kinds": [None, None, None]}, "q1") == []
+    assert sw.check_item({**Q, "kinds": [None, "", None]}, "q1") == []
+    for bad in ("abc", None, {"a": 1}, [None, 5, None], [None, "Concept", None]):
+        assert sw.check_item({**Q, "kinds": bad}, "q1"), bad
+
+def test_defer_dead_after_answer():
+    # a skip clicked after the answer used to drop the next queued item and duplicate this one
+    g = (Path(__file__).parent.parent / "templates" / "game.html").read_text(encoding="utf-8")
+    assert "function defer(it){if(S.answeredNow===it||S.queue[0]!==it.qi)return;" in g
+    ans = g[g.index("function answer("):g.index("function levelUp(")]
+    assert "getElementById('defer')" in ans
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):
