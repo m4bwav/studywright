@@ -57,6 +57,28 @@ def check_item(q, tag):
             errs.append(f"{tag}: type needs 'accept' list")
     else:
         errs.append(f"{tag}: unknown type {t}")
+    return errs + check_kinds(q, tag)
+
+
+MISTAKE_KINDS = ("concept", "slip", "misread", "procedure")
+
+
+def check_kinds(q, tag):
+    """Optional `kinds`: a list parallel to `choices` naming the mistake each wrong choice shows.
+    Absent is fine and silent; only a malformed list fails."""
+    if "kinds" not in q:
+        return []
+    ks, ch = q["kinds"], q.get("choices", [])
+    if q.get("type", "mc") != "mc" or not isinstance(ks, list) or len(ks) != len(ch):
+        return [f"{tag}: 'kinds' must be a list as long as 'choices' (mc only)"]
+    errs = []
+    for i, k in enumerate(ks):
+        if k is None or k == "":
+            continue
+        if i == q.get("answer"):
+            errs.append(f"{tag}: kinds[{i}] is the right answer; leave it null")
+        elif k not in MISTAKE_KINDS:
+            errs.append(f"{tag}: kinds[{i}] '{k}' unknown (use {', '.join(MISTAKE_KINDS)})")
     return errs
 
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.29.0 (2026-12-05)
+- game.html: "Come back to this" button on a main question, once per item per run: the item moves 3 places later (last if fewer remain), logged in the record as `deferred`, not a miss, streak kept, and must be answered before the run ends. Checked headless in Edge on the states-of-matter sample: the skipped item came back after 3 other questions, 0 misses, streak 3, no page errors; the button did not show the second time.
+- Optional per-question `kinds` (concept, slip, misread, procedure, parallel to `choices`): the finish screen groups first-try misses by kind, the record carries `kind` per miss. `sw.py check` fails only a malformed list and stays silent when absent: on the 18 studyquest decks the lint output was byte-identical before and after (82 WARN, 735 ERROR, mostly world-deck errors this plugin does not build). `scripts/test_sw_kinds.py`, 6 tests. The states-of-matter sample tags its first question.
+- SKILL.md: break card at about 15 questions for a 7th grader, an overlearning rule (two first-try rights in separate sessions -> no repeat in the same run, move up the retest ladder; our proposal, the book gives no number), and hardest-step retest guidance for follow-up decks.
+- because: Oakley and Schewe, Learn Like a Pro, ch. 1, 2, 6; Oakley, Rogowsky and Sejnowski, Uncommon Sense Teaching, ch. 2, 5. Considered and dropped: a warning for decks without `kinds` (noise on every existing deck).
+
 ## 0.28.0 (2026-12-05)
 - game.html hides the topic label (header and opening scene line) until feedback when a deck has 2+ topics, then shows "Topic: X" with the answer (LABEL-LEAK). Checked headless in Edge on the states-of-matter sample: before the answer the header shows only the realm; after, "Topic: Heat and particles"; no page errors. Single-topic decks unchanged.
 - because: Willingham, Outsmart Your Brain (2023), ch. 6: a topic label or fixed grouping cues which idea to use, a cue the real test will not give. Considered and dropped: a `sw.py check` lint for a question naming its own topic; on studyquest's decks 1 of about 20 hits was a real leak (the rest were instruction topics like "Classify it", "Word bank", or data like a formula).

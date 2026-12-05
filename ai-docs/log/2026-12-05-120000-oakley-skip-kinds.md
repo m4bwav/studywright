@@ -1,0 +1,3 @@
+## [2026-12-05] add | 0.29.0: come-back-to-this skip, mistake kinds, overlearning and break guidance
+
+From Oakley and Schewe, Learn Like a Pro, and Oakley, Rogowsky and Sejnowski, Uncommon Sense Teaching (notes in the technique-harvest workdir, ai-docs/books/). game.html skip button (once per item per run, 3 places later, not a miss); optional `kinds` per wrong choice grouped on the finish screen; SKILL.md break card (~15 questions), overlearning rule (our proposal), hardest-step retest. Lint over the 18 studyquest decks unchanged (82 WARN / 735 ERROR before and after). Still open: Hard Start order (open the run on the hardest item), overlearning cap enforced in game.html from records, session-start nudge.
