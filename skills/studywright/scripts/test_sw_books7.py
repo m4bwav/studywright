@@ -33,6 +33,23 @@ def test_break_minutes_needs_every():
     assert len(e) == 1 and "without 'break_every'" in e[0]
 
 
+def test_break_minutes_with_null_every():
+    assert errs_quest(break_every=None, break_minutes=5)
+
+
+def test_break_every_not_below_questions_warns():
+    sw.WARNS.clear()
+    assert errs_quest(break_every=20) == []
+    assert any("BREAK-RARE" in w for w in sw.WARNS)
+    sw.WARNS.clear()
+
+
+def test_misplaced_keys_flagged():
+    quest = json.loads((HERE.parent / "decks" / "sample-states-of-matter.json").read_bytes())
+    quest["preview"] = {"look": ["titles"]}
+    assert any("'preview' is for lesson decks" in e for e in sw.check(quest))
+
+
 def test_reteach_must_be_text():
     d = {"questions": [{"reteach": ""}, {"reteach": "Picture kids holding hands."}]}
     e = sw.check_stuck_break(d)

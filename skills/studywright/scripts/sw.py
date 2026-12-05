@@ -114,7 +114,8 @@ def check_lesson(deck):
 
 def check(deck):
     if deck.get("mode") == "lesson":
-        return check_lesson(deck) + check_glossary(deck) + check_preview(deck)
+        return (check_lesson(deck) + check_glossary(deck) + check_preview(deck)
+                + [f"'{k}' is for quest decks; the lesson page ignores it" for k in ("break_every", "break_minutes") if k in deck])
     errs = []
     if deck.get("mode") == "world":
         errs.append("world decks moved to the studyquest game on 2026-11-12; this plugin builds quest and lesson decks")
@@ -150,6 +151,8 @@ def check(deck):
     errs += check_reuse(deck)
     errs += check_glossary(deck)
     errs += check_stuck_break(deck)
+    if "preview" in deck:
+        errs.append("'preview' is for lesson decks; the quest page ignores it")
     check_praise(deck)
     check_explain_praise(deck)
     check_purpose(deck)
@@ -554,8 +557,11 @@ def check_stuck_break(deck):
     v = deck.get("break_minutes")
     if v is not None and not (type(v) in (int, float) and 1 <= v <= 15):
         errs.append("'break_minutes' must be 1 to 15 (about 5 to 10)")
-    if "break_minutes" in deck and "break_every" not in deck:
+    if deck.get("break_minutes") is not None and deck.get("break_every") is None:
         errs.append("'break_minutes' does nothing without 'break_every'")
+    n = len(deck.get("questions", []))
+    if type(deck.get("break_every")) is int and n and deck["break_every"] >= n:
+        WARNS.append(f"BREAK-RARE: 'break_every' {deck['break_every']} is not below the {n} questions; the break shows only after misses push answers past it")
     for i, q in enumerate(deck.get("questions", []), 1):
         r = q.get("reteach")
         if r is not None and (not isinstance(r, str) or not r.strip()):
