@@ -10,6 +10,7 @@ Rules the engine and decks follow, with the evidence base they come from. Check 
 | Typed recall as well as multiple choice | `type` questions | Generation effect; recall is harder and more durable than recognition |
 | Distractors are real misconceptions | deck writing | MC with competitive lures can still drive retrieval (Little & Bjork) |
 | Mix topics (shuffled order) | `shuffle` of the queue | Interleaving; a named study, mixed art styles over blocked practice, for classifying new unseen paintings (Kornell and Bjork, via Ahrens, How to Take Smart Notes, ch. 11.3-11.4) |
+| At least one compare item in a mixed deck | `sw.py check` COMPARE-ITEM warning; `"compare": true` or "which rule fits / how is X different" wording | Shuffling alone mixes topics; choosing which idea fits is the skill interleaving trains (Oakley, A Mind for Numbers, ch. 4). Same-topic runs need no lint: the queue is shuffled every run |
 | No lives, no game over; streak is the only thing lost | HUD | Low-stakes testing keeps anxiety down; failure must stay cheap |
 | Rewards attach to correct answers and progress, are visible and immediate | XP, levels, gold streak blocks, tower, sounds | Game feedback loops (juice) for motivation; keep extrinsic rewards light so they do not crowd out the learning |
 | End with a review list of first-try misses, with answers | finish screen | Points study time at what is not known yet |

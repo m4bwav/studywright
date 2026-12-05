@@ -8,4 +8,6 @@ Book harvest 2026-11-29: Allen, Getting Things Done for Teens (next-action wordi
 
 Book harvest 2026-11-29 (session 3): Ahrens, How to Take Smart Notes (2017), ch. 9.5 (Cowan 2001's narrower working-memory estimate) and ch. 11.3-11.4 (elaboration vs rote repetition; Kornell and Bjork's interleaved art-style study). Feeds the `elaborate` schema key and its check in sw.py, the Interleaving row citation in learning-design.md, and the WARMUP-OVER-4 warning in `sw.py records`.
 
+Book harvest 2026-12-05: Oakley, A Mind for Numbers (2014), ch. 4 (choosing the method is the interleaving skill; overlearning one type gives diminishing returns), ch. 7 (repeat the hardest step), ch. 16-17 (check units, hard-start-jump-to-easy). Feeds COMPARE-ITEM. Gaps left: LABEL-LEAK (question names its own method), hardest-step retest, skip-and-return when stuck.
+
 Book harvest 2026-11-29 (batch 2): Carey, How We Learn (2014), ch. 4, 5, 10; Willingham, Why Don't Students Like School (2009), ch. 4, 5, 7; Oakley, Learning How to Learn (2018), ch. 2, 3, 15; Oakley, Rogowsky and Sejnowski, Uncommon Sense Teaching (2021), ch. 3, 4, 6; Hattie, Visible Learning for Teachers (2012), ch. 4, 7. Feeds the FEEDBACK-MIXED-PRAISE warning in sw.py and the retest, sleep, break, learning-style and feedback-level section of learning-design.md.

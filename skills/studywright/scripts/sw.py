@@ -130,6 +130,7 @@ def check(deck):
     check_praise(deck)
     check_explain_praise(deck)
     check_purpose(deck)
+    check_compare(deck)
     return errs
 
 
@@ -366,6 +367,29 @@ def check_explain_praise(deck):
         m = PRAISE.search(q["explain"]) if isinstance(q.get("explain"), str) else None
         if m:
             WARNS.append(f"FEEDBACK-MIXED-PRAISE q{i}.explain: '{m.group(0)}' in the reason; keep explain to the why and put praise in win")
+
+
+COMPARE = re.compile(
+    r"\bwhich (method|rule|strategy|formula|operation|tool|step|law|process|idea|fits|of these|part)\b"
+    r"|\bwhich (is |was |are )?(bigger|smaller|faster|slower|larger|longer|shorter|heavier|lighter|older|younger|stronger|weaker|better|worse|more|less|higher|lower|warmer|colder)\b|\bwhat kind of (problem|question)\b|\bdifference between\b|\btell .{1,30} apart\b"
+    r"|\bhow (is|are) .{1,40} (different|alike|similar)\b|\b(how|what)\b.{0,40}\bdiffers?\b"
+    r"|\bcompare\b.{0,40}\b(with|and)\b|\b(alike|in common|both|vs\.?|versus)\b|^\s*sort each\b"
+    r"|\b\w+,?\s+or\s+(not\b|no\b|an? \w+|the \w+|\w+)\s*\??\s*$", re.I)
+
+
+def check_compare(deck):
+    """WARN COMPARE-ITEM when a deck mixes 2+ topics but no question asks the child to choose
+    or contrast between them: the shuffle mixes topics, yet picking which idea fits is the
+    skill interleaving trains (Oakley, A Mind for Numbers, ch. 4). Mark one with "compare": true
+    or word it as a choice ("which rule fits...", "how is X different from Y")."""
+    qs = deck.get("questions", [])
+    topics = {q.get("topic") for q in qs if q.get("topic")}
+    if len(topics) < 2:
+        return
+    for q in qs:
+        if q.get("compare") or COMPARE.search(str(q.get("q", ""))):
+            return
+    WARNS.append(f"COMPARE-ITEM: {len(topics)} topics but no question asks which idea fits or how they differ; add one (or set 'compare': true)")
 
 
 def check_praise(deck):

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.0 (2026-12-05)
+- `sw.py check` warns COMPARE-ITEM when a deck spans 2+ topics and no question asks which idea fits or how two differ (wording or `"compare": true`). `scripts/test_sw_compare.py`, 6 tests; held-out check on 18 studyquest decks and 6 tricky decks: 0 wrong after the fix; the states-of-matter sample tags its which-change question.
+- because: Oakley, A Mind for Numbers (2014), ch. 4: picking the method is what interleaving teaches; the shuffle mixed topics but nothing made the child choose. Considered and dropped: a same-topic-run lint (the queue is shuffled at play time).
+
 ## 0.26.0 (2026-12-03)
 - `sw.py check` (new `check_standards`): optional `standards` codes (deck default, per-question override, a comma string or a list); fails an empty, malformed or repeated code, warns STANDARDS-PARTIAL when only some questions are coded, and prints `standards: N codes, covered/total`. Credit: studyquest PR 145 (TEKS codes on decks), harvest item sq-teks.
 - game.html: opt-in deck `session` (5 to 200 questions a day, counted across every studywright game in the browser, misses in, steps and why follow-ups out): a calm stop card before a new question, stop and save or keep going; the record notes `stopped_at_budget`. `sw.py check` validates the range; `scripts/verify_session.js GAME.html` prints where play stops. Credit: studyquest PR 147, harvest item sq-session-budget.
