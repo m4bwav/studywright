@@ -5,6 +5,8 @@
  "accent": "#4cc9f0",
  "realm": "science",
  "intro": "Solids, liquids, gases and the changes between them. A sample deck written for the plugin, not taken from any worksheet. It helps you explain why ice melts and puddles dry up.",
+ "break_every": 15,
+ "break_minutes": 5,
  "questions": [
   {
    "topic": "States of matter",
@@ -49,7 +51,8 @@
     null,
     "concept",
     "concept"
-   ]
+   ],
+   "reteach": "Think of a solid like kids holding hands in a tight circle: they wiggle but stay in place, so the shape stays. In a liquid they let go and slide past each other, so it pours."
   },
   {
    "topic": "States of matter",

@@ -114,7 +114,7 @@ def check_lesson(deck):
 
 def check(deck):
     if deck.get("mode") == "lesson":
-        return check_lesson(deck) + check_glossary(deck)
+        return check_lesson(deck) + check_glossary(deck) + check_preview(deck)
     errs = []
     if deck.get("mode") == "world":
         errs.append("world decks moved to the studyquest game on 2026-11-12; this plugin builds quest and lesson decks")
@@ -149,6 +149,7 @@ def check(deck):
     errs += check_elaborate(deck)
     errs += check_reuse(deck)
     errs += check_glossary(deck)
+    errs += check_stuck_break(deck)
     check_praise(deck)
     check_explain_praise(deck)
     check_purpose(deck)
@@ -539,6 +540,48 @@ def check_session(deck):
     if v is None or (type(v) is int and 5 <= v <= 200):
         return []
     return ["'session' must be a whole number of questions a day, 5 to 200 (about 30 is an hour)"]
+
+
+def check_stuck_break(deck):
+    """Optional break card with a return alarm and per-question re-teach text (Oakley, Sejnowski and
+    McConville, Learning How to Learn, ch. 2-3). 'break_every': answered questions between breaks (5 to 60);
+    'break_minutes': break length (1 to 15, default 5); per-question 'reteach': a non-empty string shown when
+    the child says the example did not make sense. Silent when absent."""
+    errs = []
+    v = deck.get("break_every")
+    if v is not None and not (type(v) is int and 5 <= v <= 60):
+        errs.append("'break_every' must be a whole number of questions, 5 to 60 (about 15 for a 7th grader, 5 for young children)")
+    v = deck.get("break_minutes")
+    if v is not None and not (type(v) in (int, float) and 1 <= v <= 15):
+        errs.append("'break_minutes' must be 1 to 15 (about 5 to 10)")
+    if "break_minutes" in deck and "break_every" not in deck:
+        errs.append("'break_minutes' does nothing without 'break_every'")
+    for i, q in enumerate(deck.get("questions", []), 1):
+        r = q.get("reteach")
+        if r is not None and (not isinstance(r, str) or not r.strip()):
+            errs.append(f"q{i}: 'reteach' must be a non-empty string")
+    return errs
+
+
+def check_preview(deck):
+    """Optional lesson 'preview' (picture walk, Learning How to Learn, ch. 1, 3): {"seconds": 60-120,
+    "look": [1-6 short strings: titles, pictures, bold words to spot], "question": one end question}."""
+    p = deck.get("preview")
+    if p is None:
+        return []
+    if not isinstance(p, dict) or not (p.get("look") or p.get("question")):
+        return ["'preview' must be an object with 'look' (list) and/or 'question'"]
+    errs = []
+    s = p.get("seconds")
+    if s is not None and not (type(s) is int and 60 <= s <= 120):
+        errs.append("preview.seconds must be 60 to 120 (a picture walk is one to two minutes)")
+    lk = p.get("look")
+    if lk is not None and (not isinstance(lk, list) or not 1 <= len(lk) <= 6 or not all(isinstance(x, str) and x.strip() for x in lk)):
+        errs.append("preview.look must be a list of 1 to 6 non-empty strings")
+    qn = p.get("question")
+    if qn is not None and (not isinstance(qn, str) or not qn.strip()):
+        errs.append("preview.question must be a non-empty string")
+    return errs
 
 
 def check_objectives(deck):
