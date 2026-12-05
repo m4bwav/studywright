@@ -157,8 +157,15 @@ function title(){const h=H.cur();if(!h)return heroMake();const d=H.all(),others=
  <div style="display:flex;gap:14px;align-items:center;margin:10px 0">${Kit.img(h,84)}<div><b>${esc(h.name)}</b> the ${esc(h.cls)} · level ${heroLvl(h)}<br><span class="small">The same hero plays every studywright game.</span></div></div>
  <button class="go" id="go">Play as ${esc(h.name)} ▶</button>
  <div class="row" style="margin-top:10px">${others.map(x=>`<button data-h="${x.id}">Play as ${esc(x.name)} the ${esc(x.cls)}</button>`).join('')}<button id="ed">🎨 Change how ${esc(h.name)} looks</button><button id="nh">➕ New hero</button></div></div>`;
- $('go').onclick=()=>{newRun();map()};$('ed').onclick=()=>heroMake(h);$('nh').onclick=()=>heroMake();
+ $('go').onclick=()=>{newRun();DECK.preview?preview():map()};$('ed').onclick=()=>heroMake(h);$('nh').onclick=()=>heroMake();
  app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{d.active=b.dataset.h;store.set(HKEY,d);title()})}
+// Picture walk before a new lesson (Oakley, Sejnowski and McConville, Learning How to Learn, ch. 1, 3): 1-2 minutes on titles, pictures,
+// bold words and one end question, so the lesson has hooks to hang on. Deck key 'preview'; shown on the first play of a run only.
+function preview(){const P=DECK.preview,secs=P.seconds||90,t0=Date.now();
+ app.innerHTML=`<div class="card pop"><div class="topic">👀 Picture walk · ${Rest_fmt(secs)}</div><h2>Look before you learn</h2><p>Flip through your sheet or notes first. Don't read every word: look at the titles, the pictures and the bold words.</p>${(P.look||[]).length?`<ul>${P.look.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${P.question?`<p><b>Try a question from the end first</b> (a guess is fine): ${esc(P.question)}</p>`:''}<p class="small" id="pt"></p><button class="go" id="pgo">Start the lesson ▶</button></div>`;
+ const tick=()=>{const el=$('pt');if(!el||!el.isConnected)return clearInterval(S.pv);const left=secs-Math.floor((Date.now()-t0)/1000);el.textContent=left>0?'Picture walk time left: '+Rest_fmt(left):'Time is up. Start when you are ready.';if(left<=0)clearInterval(S.pv)};tick();S.pv=setInterval(tick,1000);
+ $('pgo').onclick=()=>{clearInterval(S.pv);S.previewed=Math.round((Date.now()-t0)/1000);map()}}
+function Rest_fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function map(){const L=DECK.map,W=360,rowH=64,Hh=(L.length+1)*rowH+40,X=[110,250],cy=i=>Hh-40-(i+1)*rowH;let g='';
  g+=`<circle cx="${W/2}" cy="${Hh-30}" r="12" fill="#a8b0d8"/><text x="${W/2}" y="${Hh-6}" fill="#a8b0d8" font-size="12" text-anchor="middle">start</text>`;
  const px=i=>i<0?W/2:X[S.route[i]==='solo'?1:0];
@@ -207,7 +214,7 @@ function finishLayer(){const ly=DECK.map[S.layer],kind=S.route[S.layer];const r=
 function finish(){const sec=elapsed(),h=H.cur(),skills=Object.keys(SK),firstOk=skills.filter(k=>S.res[k]&&S.res[k].first_try),weak=skills.filter(k=>!S.res[k]||!S.res[k].first_try);
  const xp=firstOk.length*20+S.route.filter(r=>r==='solo').length*5;let lvUp=false;
  if(h){const L0=heroLvl(h);h.xp+=xp;h.quests=(h.quests||0)+1;h.areas=h.areas||{};const a=h.areas[STAT]||{use:0,train:0};a.use+=DECK.map.length;h.areas[STAT]=a;if(h.inv)h.inv.gold+=S.gold;lvUp=heroLvl(h)>L0;H.put(h)}
- const R={studywright_record:1,mode:'lesson',deck:DECK.id,title:DECK.title,subject:DECK.subject,area:STAT,follows:DECK.follows||null,started:new Date(S.start).toISOString(),finished:new Date().toISOString(),
+ const R={studywright_record:1,mode:'lesson',deck:DECK.id,title:DECK.title,subject:DECK.subject,area:STAT,follows:DECK.follows||null,preview_seconds:S.previewed==null?null:S.previewed,started:new Date(S.start).toISOString(),finished:new Date().toISOString(),
   elapsed_sec:sec,route:S.route,skills:Object.fromEntries(skills.map(k=>[k,S.res[k]||null])),questions_total:skills.length,score_first_try:Math.round(100*firstOk.length/skills.length),best_streak:0,answers:S.answers,
   first_try_misses:weak.map(k=>({topic:SK[k].name,q:SK[k].name,answer:'',tries:(S.res[k]?S.res[k].nodes.flatMap(n=>n.given.map(g=>({given:g,ok:false}))):[])})),gold:S.gold,xp,hero:h?{name:h.name,cls:h.cls,xp:h.xp}:null};
  const all=store.get(RKEY)||[];all.push(R);store.set(RKEY,all);S.fname='studywright-'+DECK.id+'-'+R.finished.slice(0,16).replace(/[:T]/g,'-')+'.json';download(S.fname,R);

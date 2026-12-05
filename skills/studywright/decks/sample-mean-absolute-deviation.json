@@ -8,6 +8,15 @@
  "minutes": 10,
  "goal": "Top of the Spread Spire",
  "intro": "Climb the Spire in six stages. Each one shows you a method, then hands it to you. Before each stage, pick your path: the Camp shows help, the Lair pays more gold.",
+ "preview": {
+  "seconds": 90,
+  "look": [
+   "the title and the six stage names",
+   "any dot plot or number line",
+   "the bold words: mean, spread, MAD"
+  ],
+  "question": "Two groups have the same mean. How could you tell which one is more spread out?"
+ },
  "gold": {
   "guided": 10,
   "solo": 25
