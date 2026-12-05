@@ -47,6 +47,8 @@ Optional deck keys: `realm` (history, biology, math, science, words or quest; gu
 Word cards: an optional deck `glossary` list, `[{"term":"particle","def":"original wording","plain":"easier words","aliases":["bit"]}]`, marks those words wherever they appear in the game's text (longest phrase up to 4 words; a plural finds the singular). Hover, tap or focus a marked word for a small card; a corner button lets the reader switch between "Plain, easier to read" (default) and "Original, as written", remembered per browser. `check` fails an entry with no `plain` or `def`, and warns when `plain` is longer than `def` or a term is listed twice. Never gloss a word that is itself an answer.
 Cross-deck: `check` also warns when a term glossed in another deck in the same folder appears in this deck's text but not in its glossary, naming that deck.
 
+A deck with 2 or more topics needs one question that asks which idea fits or how two differ; `check` warns COMPARE-ITEM otherwise (mark it `"compare": true` when the wording does not show it).
+
 `type` defaults to `mc`; choices are shuffled at play time, `answer` indexes the list as written.
 
 Every main question should carry at least one `variant`; key ideas also get `steps`. The engine locks Next for 3 seconds after each answer so the reason gets read, shows a scene of the hero against the foe (gold, loot and hearts on a right answer; damage or dropped gold on a miss; fainting only sends the hero back to camp), and the hero builder (class, weapon, skin, hair, outfit, pet) draws a unique hero with an inventory.

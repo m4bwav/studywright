@@ -159,6 +159,7 @@
   {
    "topic": "Changes of state",
    "q": "Water drops form on the outside of a cold glass. Which change made them?",
+   "compare": true,
    "choices": [
     "Melting",
     "Freezing",
