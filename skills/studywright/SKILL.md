@@ -49,6 +49,10 @@ Cross-deck: `check` also warns when a term glossed in another deck in the same f
 
 A deck with 2 or more topics needs one question that asks which idea fits or how two differ; `check` warns COMPARE-ITEM otherwise (mark it `"compare": true` when the wording does not show it).
 
+Mistake kinds: an optional per-question `kinds` list, parallel to `choices`, names what each wrong choice shows: `concept` (does not know the idea), `procedure` (knows it, wrong step), `misread` (did not read the question right) or `slip` (knew it, careless); `null` for the right answer or an untagged choice. The finish screen groups first-try misses by kind when present, and the record carries `kind` on each miss. Absent is silent; `check` fails only a malformed list. Tag a choice only when the wrong answer clearly points to one kind.
+
+Come back to this: every main question (not a step, a why follow-up or the boss) shows a skip button once per run. The item moves 3 places later (last if fewer remain), is not a miss, keeps the streak, and must still be answered before the run ends; the record lists `deferred`. Source: the Hard Start advice in Oakley and Schewe, Learn Like a Pro (move to an easier item when stuck, come back later).
+
 `type` defaults to `mc`; choices are shuffled at play time, `answer` indexes the list as written.
 
 Every main question should carry at least one `variant`; key ideas also get `steps`. The engine locks Next for 3 seconds after each answer so the reason gets read, shows a scene of the hero against the foe (gold, loot and hearts on a right answer; damage or dropped gold on a miss; fainting only sends the hero back to camp), and the hero builder (class, weapon, skin, hair, outfit, pet) draws a unique hero with an inventory.
@@ -60,6 +64,12 @@ A deck with `"mode": "lesson"` builds from `templates/lesson.html`: worked examp
 ## The open-world game moved out
 
 World mode (open world, shared land, keys, merchants, `order` questions and pictures) left this plugin on 2026-11-12 and lives on as the game studyquest. `SW check` rejects a deck with `"mode": "world"`. To send a deck there (a parent asks for a map, a tower or 40+ items), write and check it here as a quest deck, then `SW toworld decks/<slug>.json <studyquest>/decks/<slug>.json [--hall-name "Tower of X"] [--hall-topic T]`: one region per topic, the last topic (or `--hall-topic`) in a walled hall that is the tower. Then rename regions, pick biomes, write signposts from the sheet, turn timelines into `order` items, and run studyquest's `sq.py check`, `build`, `reach_test.py <slug>` and `sq.py tour <slug>`. What that build taught about learning games is kept in [references/learning-design.md](references/learning-design.md).
+
+## Session length, overlearning and follow-up decks
+
+- Break card: for a 7th grader set deck `session` to about 15 questions, so the stop card works as a break card; tell the child the break is empty (no phone, no reading), then come back. Oakley and Schewe, Learn Like a Pro, give 25-minute blocks for older learners; 15 is our scale-down for a 12-year-old, not the book's number.
+- Overlearning rule (our proposal; Learn Like a Pro says to push a comfortable item's next repetition further out instead of repeating it now, but gives no number): an item answered right on the first try in two separate sessions (two filed records) is not repeated in the same run of the next deck. Keep it once, or drop it to the next rung of the retest ladder in references/learning-design.md (1-2 days, a week, a month).
+- Hardest-step retest: when writing a follow-up deck from records, an item missed on the first try that has `steps` gets its failed step (the step whose tries in the record show a miss) as its own question, early in the deck, before the whole item. Retest the hard part, not the easy parts again (Oakley, Rogowsky and Sejnowski, Uncommon Sense Teaching: reteach the point that tripped students up).
 
 ## Learning design (why the engine works this way)
 
