@@ -9,6 +9,8 @@ Photos of a worksheet in, a study game out. Each game is one HTML file that runs
 - puts a missed question back a few turns later until it is answered right (mastery, not one pass);
 - XP, levels, streak bonus (gold blocks, double XP at 3+), a 3D tower that grows with every right answer, sounds, and a "review these before the test" list with answers at the end.
 
+New to this? Start with [Getting started](https://github.com/m4bwav/studywright/wiki/Getting-started). The script needs [Python 3.9+](https://github.com/m4bwav/studywright/wiki/Install-Python) and nothing else.
+
 ```
 python skills/studywright/scripts/sw.py build skills/studywright/decks/sample-states-of-matter.json games/sample-states-of-matter.html
 ```
