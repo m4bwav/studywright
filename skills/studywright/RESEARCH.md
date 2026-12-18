@@ -13,3 +13,10 @@ Book harvest 2026-12-05: Oakley, A Mind for Numbers (2014), ch. 4 (choosing the 
 Book harvest 2026-11-29 (batch 2): Carey, How We Learn (2014), ch. 4, 5, 10; Willingham, Why Don't Students Like School (2009), ch. 4, 5, 7; Oakley, Learning How to Learn (2018), ch. 2, 3, 15; Oakley, Rogowsky and Sejnowski, Uncommon Sense Teaching (2021), ch. 3, 4, 6; Hattie, Visible Learning for Teachers (2012), ch. 4, 7. Feeds the FEEDBACK-MIXED-PRAISE warning in sw.py and the retest, sleep, break, learning-style and feedback-level section of learning-design.md.
 
 Book harvest 2026-12-05 (books7): Oakley, Sejnowski and McConville, Learning How to Learn (kids and teens edition, 2018): note to parents (kid metaphors), ch. 1 (picture walk), ch. 2 (two kinds of stuck, break length), ch. 3 (break timer with an alarm), ch. 7 (working-memory metaphor, caution), ch. 8 and 16 (teach-back, rubber duck), ch. 15 (write your own test questions). Feeds the stuck card, break alarm and teach-back card in game.html, the lesson `preview`, `check_stuck_break` and `check_preview` in sw.py, and the copy rule in learning-design.md.
+
+### R-20261218-1 · 2026-12-18 · Balancing spacing and repetition for time-constrained learning: Evidence from cued recall in foreign language vocabulary
+- Summary: With 1,589 learners and fixed study time, trading spacing for more repetitions improved immediate test scores, especially for hard items. Under tight time budgets, repetition can beat wide spacing. For studywright: when a quiz session is short or a test is imminent, give hard items extra repetitions within the session rather than spreading them thinly.
+- Track: subject
+- Sources: https://doi.org/10.1037/mac0000304
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b1-keepers.json)
