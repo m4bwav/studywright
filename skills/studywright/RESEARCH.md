@@ -20,3 +20,10 @@ Book harvest 2026-12-05 (books7): Oakley, Sejnowski and McConville, Learning How
 - Sources: https://doi.org/10.1037/mac0000304
 - Magnitude: minor
 - Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b1-keepers.json)
+
+### R-20261219-1 · 2026-12-19 · Happy or redundant? Retrieval practice enhances lasting learning in non-interactive teaching
+- Summary: Adding retrieval practice to generative activities improved lasting conceptual knowledge in school students. For studywright: follow any explain-it-yourself quest with a later recall quiz.
+- Track: subject
+- Sources: https://doi.org/10.1016/j.learninstruc.2026.102462
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b2-keepers.json)
