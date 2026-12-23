@@ -1,5 +1,7 @@
 # Learnings
 
+Related: [SKILL.md](SKILL.md), [RESEARCH.md](RESEARCH.md), [CHANGELOG.md](CHANGELOG.md), [TESTS.md](TESTS.md).
+
 - Windows may refuse binding port 8765 (WinError 10013); serve games on 18765.
 - Play-test cleanup (2026-11-12): a localStorage backup held in a `window` variable is lost on `location.reload()`; return the backup in the tool output or save it to sessionStorage before any reload, else restore has to be rebuilt by hand from the run's record.
 - Play-test on a port never used before (2026-11-12: 18766): each origin has its own localStorage, so a fresh port cannot touch the heroes saved under file:// or an earlier test port, and `localStorage.clear()` afterwards is safe.

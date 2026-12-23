@@ -1,6 +1,6 @@
 # Lesson mode, a path map, and tonight's mean absolute deviation game
 
-Work in `D:/m4bwa/Claude/Projects/Ai/studywright`. Read AGENTS.md, ai-docs/HANDOFF.md, the last three entries of ai-docs/log.md, skills/studywright/SKILL.md and skills/studywright/references/learning-design.md before anything else.
+Work in the repository root. Read AGENTS.md, ai-docs/HANDOFF.md, the last three entries of ai-docs/log.md, skills/studywright/SKILL.md and skills/studywright/references/learning-design.md before anything else.
 
 ## The situation
 
@@ -58,7 +58,7 @@ A wrong answer key in a teaching game is the worst thing this session could ship
 
 ## Handing over
 
-Give the game as a copyable browser link in a code span (`file:///D:/m4bwa/Claude/Projects/Ai/studywright/games/<slug>.html`), as SKILL.md step 6 says. Add three lines for Mark: what his son will have practised, that he needs paper and a pencil, and what the end screen tells Mark about readiness for the worksheet.
+Give the game as a copyable browser link in a code span (`file:///.../games/<slug>.html`), as SKILL.md step 6 says. Add three lines for the owner: what his son will have practised, that he needs paper and a pencil, and what the end screen tells the owner about readiness for the worksheet.
 
 Decide small design questions yourself and list them in the reply. Nothing tonight should wait on Mark; anything that truly needs him goes on an askwright page while the work continues.
 
@@ -66,4 +66,4 @@ After the second link: update SKILL.md (when to choose lesson mode over quiz mod
 
 Last, run the evergreen-wrapup skill, update ai-docs/HANDOFF.md and ai-docs/log.md, and print the standing start command:
 
-`Execute D:/m4bwa/Claude/Projects/Ai/studywright/ai-docs/plans/2026-11-10-studywright-continue-prompt.md`
+`Execute ai-docs/plans/2026-11-10-studywright-continue-prompt.md`

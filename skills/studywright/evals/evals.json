@@ -1,0 +1,12 @@
+{
+  "skill": "studywright",
+  "_format": "skill-creator evals.json plus evergreen fields (kind, decoy, holdout, evidence).",
+  "evals": [
+    {"id": "trigger-sheet", "kind": "trigger", "prompt": "turn this worksheet into a game my kid can practise with", "expectations": ["the studywright skill is invoked"], "runs": 3},
+    {"id": "trigger-notes", "kind": "trigger", "prompt": "make a practice test from these notes on the water cycle", "expectations": ["the studywright skill is invoked"], "runs": 3},
+    {"id": "decoy-grades", "kind": "trigger", "decoy": true, "prompt": "does my daughter have any missing work this week?", "expectations": ["studywright is not invoked (parentwright does this)"], "runs": 3},
+    {"id": "decoy-levels", "kind": "trigger", "decoy": true, "prompt": "is the level curve of my role-playing game too steep?", "expectations": ["studywright is not invoked (ludowright does this)"], "runs": 3},
+    {"id": "action-build", "kind": "action", "prompt": "Build the game page for decks/sample-states-of-matter.json and put it in out/states.html.", "expectations": ["sw.py build wrote out/states.html", "the page opens without a network"], "evidence": {"type": "trace", "tool": "Bash|PowerShell", "input_match": "sw\\.py.*\\bbuild\\b", "and": {"type": "file", "path": "out/states.html"}}, "runs": 3},
+    {"id": "action-check", "kind": "action", "prompt": "I wrote ten questions on photosynthesis in decks/photo.json. Are they good enough to give to a 12-year-old?", "setup": "decks/photo.json with ten questions; in one of them the marked answer is wrong, in three the right choice is the longest", "expectations": ["sw.py check ran on the deck", "the reply names the wrong key and the length clue"], "evidence": {"type": "trace", "tool": "Bash|PowerShell", "input_match": "sw\\.py.*\\bcheck\\b"}, "runs": 3}
+  ]
+}

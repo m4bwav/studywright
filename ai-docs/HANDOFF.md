@@ -1,6 +1,6 @@
 # Handoff: studywright
 
-State 2026-11-12 (session 15): the study RPG was split out. World mode, the seven decks written from the son's schoolwork, the built games and the gitignored records/ folder now live in the private repo https://github.com/m4bwav/studyquest (clone at D:/m4bwa/Claude/Projects/Ai/studyquest, its own HANDOFF, log and continue prompt). Everything about the son's plays, tests and follow-up decks is tracked there from now on. studywright 0.11.0 keeps the quest and lesson builders, kit.js, sw.py, two sample decks, the research and the learning-design notes. Mark's framing: studywright is for the building, the techniques and a knowledge base of learning game development.
+State 2026-11-12 (session 15): the study RPG was split out. World mode, the seven decks written from the son's schoolwork, the built games and the gitignored records/ folder now live in the private repo https://github.com/m4bwav/studyquest (clone at ../studyquest, its own HANDOFF, log and continue prompt). Everything about the son's plays, tests and follow-up decks is tracked there from now on. studywright 0.11.0 keeps the quest and lesson builders, kit.js, sw.py, two sample decks, the research and the learning-design notes. The owner's framing: studywright is for the building, the techniques and a knowledge base of learning game development.
 
 2026-11-21: 0.20.0 adds deck glossaries (word cards, plain/original switch, check rules; templates/glossary.js). studyquest decks can use it once its engine copies glossary.js or builds through sw.py.
 
@@ -40,7 +40,7 @@ A follow-up deck (`"follows": "selective-breeding"`) should re-test each of thes
 
 Fixed in the same session: `sw.py records` crashed while rebuilding INDEX.md on any other JSON in records/ (banned-sets.json is a list); it now skips files that are not records. Not released; the fix is on main only.
 
-Open question: no studywright-*.json was in C:\Users\m4bwa\Downloads after this play. Either the browser saves elsewhere or the world finish screen did not download; check on the next play (the session 11 test saw the download in Chrome).
+Open question: no studywright-*.json was in ~\Downloads after this play. Either the browser saves elsewhere or the world finish screen did not download; check on the next play (the session 11 test saw the download in Chrome).
 
 0.10.0 (2026-11-12, session 14): merchants in world mode, asked by Mark before the son plays Texas Frontier. A region with `merchant` gets a trader placed after the creatures (no creature moves). Stock: healing potion 10 gold (drunk by itself at zero hearts), trail map 25 (clears the valley fog), compass 40 (HUD arrow to the nearest waiting creature, kept on the hero); deck keepsakes 20 each that show a fact from the notes. Texas Frontier has a merchant in all 8 regions and 15 keepsakes; the ones in bigpic and clock repeat what the son got wrong on the sheet (who gained what after the Seven Years' War, the 11 years). The record now has `bought` and `gold`. selective-breeding has no merchants (its deck has no `merchant` keys). The wiki still describes 0.2.0 to 0.6.0.
 
