@@ -1,5 +1,7 @@
 # Research: studywright
 
+Related: [CHANGELOG.md](CHANGELOG.md), [LEARNINGS.md](LEARNINGS.md), [TESTS.md](TESTS.md).
+
 Sources behind references/learning-design.md (Roediger & Karpicke 2006; Dunlosky et al. 2013; Butler, Godbole & Marsh 2013; Rawson & Dunlosky successive relearning; Little & Bjork MC lures). Not yet re-fetched; first refresh should verify each and pull findings from the everscout beat learning-games.
 
 Kapp, The Gamification of Learning and Instruction (2012), second pass 2026-11-20: ch. 4 (rewarded learners later pick easier problems; separate expert and motivator agents) and ch. 10 (feedback delay for experienced players; achievement naming). Feeds the XP-per-minute warning in verify_xp.py, the reward-name lint in sw.py, and two test-first notes in learning-design.md.
@@ -13,6 +15,31 @@ Book harvest 2026-12-05: Oakley, A Mind for Numbers (2014), ch. 4 (choosing the 
 Book harvest 2026-11-29 (batch 2): Carey, How We Learn (2014), ch. 4, 5, 10; Willingham, Why Don't Students Like School (2009), ch. 4, 5, 7; Oakley, Learning How to Learn (2018), ch. 2, 3, 15; Oakley, Rogowsky and Sejnowski, Uncommon Sense Teaching (2021), ch. 3, 4, 6; Hattie, Visible Learning for Teachers (2012), ch. 4, 7. Feeds the FEEDBACK-MIXED-PRAISE warning in sw.py and the retest, sleep, break, learning-style and feedback-level section of learning-design.md.
 
 Book harvest 2026-12-05 (books7): Oakley, Sejnowski and McConville, Learning How to Learn (kids and teens edition, 2018): note to parents (kid metaphors), ch. 1 (picture walk), ch. 2 (two kinds of stuck, break length), ch. 3 (break timer with an alarm), ch. 7 (working-memory metaphor, caution), ch. 8 and 16 (teach-back, rubber duck), ch. 15 (write your own test questions). Feeds the stuck card, break alarm and teach-back card in game.html, the lesson `preview`, `check_stuck_break` and `check_preview` in sw.py, and the copy rule in learning-design.md.
+
+## Search plan
+
+Four tracks; every refresh runs at least one query on each, limited to the time since the last check (`<year>` is the current one).
+
+Subject (what makes practice stick):
+
+- OpenAlex, newest first (add `&api_key=` with a free key; without one a small daily budget runs out and it answers 429): `https://api.openalex.org/works?search=retrieval%20practice%20classroom&sort=publication_date:desc&per-page=25`
+- `spacing interleaving middle school trial <year>`; `multiple choice lures feedback learning <year>`
+
+Tooling (what already makes quizzes or schedules them):
+
+- GitHub releases of `open-spaced-repetition/fsrs4anki`; `path:SKILL.md quiz study` on GitHub code search
+- `https://registry.modelcontextprotocol.io/v0/servers?search=anki` (and `search=quiz`)
+
+Practice (study games children keep playing):
+
+- `learning game children kept playing design <year>`; `gamification rewards backfire students study <year>`
+
+Testing (is the game right, and does it teach):
+
+- `sw.py check` on a deck with one planted wrong key; a second play a week later against the first score
+- `retrieval practice replication <year>`
+
+## Log
 
 ### R-20261218-1 · 2026-12-18 · Balancing spacing and repetition for time-constrained learning: Evidence from cued recall in foreign language vocabulary
 - Summary: With 1,589 learners and fixed study time, trading spacing for more repetitions improved immediate test scores, especially for hard items. Under tight time budgets, repetition can beat wide spacing. For studywright: when a quiz session is short or a test is imminent, give hard items extra repetitions within the session rather than spreading them thinly.

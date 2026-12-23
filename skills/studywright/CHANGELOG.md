@@ -1,5 +1,7 @@
 # Changelog
 
+Related: [RESEARCH.md](RESEARCH.md), [LEARNINGS.md](LEARNINGS.md), [TESTS.md](TESTS.md).
+
 ## 0.30.0 (2026-12-05)
 - game.html: stuck card after a skip or a second miss of the same item, once per item per run: "Did the example on your sheet make sense?" Yes -> timed break; No -> re-teach card (optional per-question `reteach`, then explain and hook, "go back to the example or ask"); "Keep going" skips. Logged in the record as `stuck`.
 - game.html: break card with a countdown and a return alarm (deck `break_every` 5-60 answered questions, `break_minutes` 1-15, default 5); also the Yes path of the stuck card. Record `breaks` (when, why, ended early).

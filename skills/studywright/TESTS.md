@@ -1,5 +1,9 @@
 # Tests
 
+Related: [SKILL.md](SKILL.md), [RESEARCH.md](RESEARCH.md), [CHANGELOG.md](CHANGELOG.md), [LEARNINGS.md](LEARNINGS.md).
+
+Skill evals: [evals/evals.json](evals/evals.json), six cases (two triggers, two decoys, two actions), written on 2026-12-22 and not run yet.
+
 Manual: build both decks, play through in browser answering every 5th wrong; the miss must return and appear on the end review list with its answer. Passed 2026-11-10.
 
 Script: `python scripts/test_verify_xp.py` and `python scripts/verify_xp.py` (XP never drops, never spent, separate from gold). Passed 2026-11-13.
