@@ -26,3 +26,7 @@ The plugin is also a knowledge base on building learning games: the research is 
 - **[askwright](https://github.com/m4bwav/askwright)**: choices about a learner's deck or schedule that need a person (what to drop, how hard to push) can go on an askwright page.
 
 The wiki's [Works with](https://github.com/m4bwav/studywright/wiki/Works-with) page describes each pairing in more detail.
+
+## Install
+
+Google Antigravity: `agy plugin install https://github.com/m4bwav/studywright`.
