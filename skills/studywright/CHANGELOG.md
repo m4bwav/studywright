@@ -3,7 +3,7 @@
 Related: [RESEARCH.md](RESEARCH.md), [LEARNINGS.md](LEARNINGS.md), [TESTS.md](TESTS.md).
 
 ## 0.31.0 (2027-01-01)
-- `sw.py check`: WARN EXPLAIN-BARE, one line per deck, names the items whose `explain` holds no word that is not already in the question or its answer. Worked lines (`8x + 6x = 14x`) and items with a `hook` or `elaborate` pass. On two fresh draws of public quiz questions with published explanations: 26 of 300 medical ones and 137 of 200 science ones flagged, every one read was a bare repeat. It misses a repeat padded with one new word. `scripts/test_sw_bare.py`, 9 tests.
+- `sw.py check`: WARN EXPLAIN-BARE, one line per deck, names the items whose `explain` holds no word that is not already in the question or its answer. Worked lines (`8x + 6x = 14x`) and items with a `hook` or `elaborate` pass. On two fresh draws of public quiz questions with published explanations: 26 of 300 medical ones and 137 of 200 science ones flagged, every one read was a bare repeat. It misses a repeat padded with one new word. `scripts/test_sw_bare.py`, 11 tests.
 - game.html: the finish screen names one next step: the topic missed most, on paper, then explained aloud; after a perfect run a use outside the sheet.
 - learning-design.md: a starting number for the difficulty band (about four in five right on the first try), marked as coming from learning models.
 - because: Hattie, Visible Learning: The Sequel (2023), ch. 11 and 14. Left out: effect sizes as rankings (the author warns against it himself), and a too-easy or too-hard line in `sw.py records` (two filed records are not enough to test one).

@@ -33,11 +33,28 @@ def test_typed_answer_and_word_forms():
 def test_a_worked_line_is_a_reason():
     assert not run(item("Angles 8x, 6x and 6x make 180. Combined?", "20x = 180", "8x + 6x + 6x = 20x, so 20x = 180."))
     assert not run(item("3, 5 and 7: the mean?", "5", "15 / 3 = 5"))
+    assert run(item("What is an ice-cold solid of water?", "ice", "Ice = the ice-cold solid of water."))
 
 
 def test_a_number_that_is_new_counts():
     assert not run(item("How many protons has carbon?", "6", "It is number 12 by mass: 6 and 6."))
     assert run(item("How many protons has carbon?", "6", "Carbon has 6 protons."))
+
+
+def test_word_forms_match_and_look_alikes_do_not():
+    assert run(item("What does a plant do at night?", "respire", "Respiration at night: plants respire."))
+    assert run(item("Who rules the hive?", "the queen", "A hive's queen."))
+    assert not run(item("Water leaving a leaf?", "transpiration", "Transition."))
+    assert run(item("The sun can ______ water.", "evaporate", "Water evaporates in <i>sunlight</i>? No: the sun can evaporate water.")) == []
+    assert run(item("What leaves the leaf?", "water", "<span class='big'>Water</span> leaves the leaf."))
+    assert run(item("Who keeps bees?", "a farm", "Farmers keep bees."))
+    assert not run(item("How many moons has Mars?", "2", "2, not 9."))
+
+
+def test_check_runs_it():
+    sw.WARNS.clear()
+    sw.check({"id": "x", "title": "x", "subject": "x", "intro": "x", "questions": [item(Q, "gravity", "Gravity.")]})
+    assert any(w.startswith("EXPLAIN-BARE") for w in sw.WARNS)
 
 
 def test_hook_or_elaborate_passes():

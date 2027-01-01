@@ -397,7 +397,8 @@ FILLER = frozenset("""a an the is are was were be been being it its this that th
 thus hence because therefore since then than if when where which what who whom whose how do does did done has have had can will would should must may might
 also just only very too there here not no yes one ones your our their his her them answer answers correct right true false wrong option choice called call
 known name named means mean meaning term word given following question ans ie eg""".split())
-WORKING = re.compile(r"[-+*/\u00d7\u00f7\u00b7\u2212^].*=|=.*[-+*/\u00d7\u00f7\u00b7\u2212^]")
+SIGN = r"(?:[+*/\u00d7\u00f7\u00b7\u2212^]|(?<=[\s\d])-(?=[\s\d]))"  # a hyphen inside a word is no minus
+WORKING = re.compile(f"{SIGN}.*=|=.*{SIGN}")
 
 
 def new_words(q):
@@ -410,12 +411,12 @@ def new_words(q):
         ans = q.get("accept")
     if not ans or not isinstance(ans, list) or not isinstance(q.get("explain"), str) or not q["explain"].strip():
         return None
-    if WORKING.search(q["explain"]):
+    plain = lambda s: html.unescape(re.sub(r"<[^>]+>", " ", str(s)))
+    if WORKING.search(plain(q["explain"])):
         return None  # a worked line (8x + 6x = 14x) is a reason made of the question's own numbers
 
     def words(s):
-        s = html.unescape(re.sub(r"<[^>]+>", " ", str(s))).lower()
-        return {w.rstrip("s") or w for w in re.findall(r"[^\W\d_]+|\d+(?:[.,]\d+)*", s) if w not in FILLER}
+        return {w.rstrip("s") or w for w in re.findall(r"[^\W\d_]+|\d+(?:[.,]\d+)*", plain(s).lower()) if w not in FILLER}
 
     have = words(" ".join([str(q.get("q", ""))] + [str(a) for a in ans]))
     same = lambda w: w in have or any(w[:6] == h[:6] or (min(len(w), len(h)) > 3 and (w.startswith(h) or h.startswith(w))) for h in have)
