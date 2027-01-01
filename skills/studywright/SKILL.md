@@ -3,7 +3,7 @@ name: studywright
 description: "Turn a student's worksheets, notes or study guide (photos, PDFs or text) into a playable study game: one offline HTML page that quizzes every item on the sheet, says right or wrong and why after each answer, brings misses back until mastered, and adds game elements (XP, levels, streaks, a three.js tower that grows with right answers, end-of-game review list). Use on 'make a study guide game', 'quiz my kid on this worksheet', 'turn these notes into a practice test', 'study game for the science test', 'flashcard game from this'. Also 'refresh studywright'. Not for grading finished work or for designing a commercial game (ludowright). The open-world study RPG that grew out of this plugin is its own game, studyquest, and is not built here."
 license: MIT
 metadata:
-  version: "0.30.0"
+  version: "0.31.0"
 ---
 
 # studywright
@@ -21,7 +21,7 @@ The engines are [templates/game.html](templates/game.html) (quest: a queue of qu
    - wrong choices must be plausible misconceptions (e.g. "organisms choose to change"), not jokes; note which misconception each one catches, so `explain` can name the mistake;
    - no false premise: a stem or a lure's setup never asserts something false as given; praise effort or the fix, never traits (`check` warns on "smart", "genius"; `sw.py names` lints feat, badge and title names too);
    - AI-written questions get a check pass against the sheet before the child plays (answers right, lures wrong for a reason);
-   - every question has `explain`: why the right answer is right, in one or two sentences a 12-year-old reads easily; for classify-the-row questions, name the criterion that decides it;
+   - every question has `explain`: why the right answer is right, in one or two sentences a 12-year-old reads easily, never only the answer again (EXPLAIN-BARE); for classify-the-row questions, name the criterion that decides it;
    - optional `review`: a short label for the end-of-game review list;
    - 15 to 25 questions per test; group by `topic` using the sheet's own headings. A unit covering two or more handouts, or a parent asking for 40+ items, goes to studyquest as a world deck (up to 9 regions of 20), not one long quest;
    - length clue: the right choice must not be the longest one most of the time. Write wrong choices as full, believable misconceptions about as long as the answer (seen 2026-11-15: 41 of 103 first-draft items gave it away);
