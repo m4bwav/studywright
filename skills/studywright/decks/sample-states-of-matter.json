@@ -18,6 +18,11 @@
    ],
    "answer": 0,
    "explain": "The particles of a solid are locked in place, so it keeps its shape. Liquids and gases take the shape of their container.",
+   "because": [
+    null,
+    "water looks like one piece in a glass, but pour it out and it spreads.",
+    "air in a balloon has the balloon's shape, not its own."
+   ],
    "variants": [
     {
      "q": "An ice cube sits on a plate and stays a cube. Which state is it?",
@@ -64,6 +69,11 @@
    ],
    "answer": 2,
    "explain": "Gas particles move freely and far apart, so a gas fills any container it is in.",
+   "because": [
+    "a solid stays the same size and shape wherever you put it.",
+    "a liquid takes the shape of the bottom, but it stops at its own surface.",
+    null
+   ],
    "variants": [
     {
      "q": "Air let out of a balloon spreads through the room. Which state is air?",
@@ -105,6 +115,12 @@
    ],
    "answer": 0,
    "explain": "Melting is solid to liquid. It happens when the solid gains enough heat.",
+   "because": [
+    null,
+    "this is the same change the other way round.",
+    "this starts from a liquid, not from a solid.",
+    "this starts from a gas."
+   ],
    "variants": [
     {
      "q": "Butter in a hot pan turns runny. Which change is that?",
@@ -129,6 +145,12 @@
    ],
    "answer": 1,
    "explain": "Freezing is liquid to solid. It happens when the liquid loses heat.",
+   "because": [
+    "this is the same change the other way round.",
+    null,
+    "this also starts from a liquid, but it ends as a gas.",
+    "this ends as a liquid; it does not start as one."
+   ],
    "variants": [
     {
      "q": "A puddle turns to ice overnight. Which change is that?",
@@ -176,6 +198,12 @@
    ],
    "answer": 3,
    "explain": "Condensation is gas to liquid: water vapor in the air cools on the glass and becomes liquid drops.",
+   "because": [
+    "melting needs a solid, and there is no ice on the outside of the glass.",
+    "cold makes you think of freezing, but the drops are liquid, not ice.",
+    "this is water leaving into the air; here it comes out of the air.",
+    null
+   ],
    "review": "Drops on a cold glass = condensation",
    "variants": [
     {
@@ -220,6 +248,12 @@
    ],
    "answer": 0,
    "explain": "Heat is energy. Particles that gain energy move faster and spread apart.",
+   "because": [
+    null,
+    "this is what happens when matter is cooled.",
+    "particles never stop, they only slow down in the cold.",
+    "boiling water seems to vanish, but its particles are still there as a gas."
+   ],
    "variants": [
     {
      "q": "A pot of water is put on a hot stove. Its particles...",
@@ -242,7 +276,12 @@
     "Gas"
    ],
    "answer": 0,
-   "explain": "Solid particles are packed tightly and only vibrate in place. That is why solids keep their shape."
+   "explain": "Solid particles are packed tightly and only vibrate in place. That is why solids keep their shape.",
+   "because": [
+    null,
+    "liquid particles touch, but they have room to slide past each other.",
+    "gas particles are the farthest apart."
+   ]
   },
   {
    "topic": "Heat and particles",
@@ -274,7 +313,13 @@
     "212 degrees Celsius"
    ],
    "answer": 0,
-   "explain": "Water boils at 100 degrees Celsius at sea level (that is 212 degrees Fahrenheit, not Celsius)."
+   "explain": "Water boils at 100 degrees Celsius at sea level (that is 212 degrees Fahrenheit, not Celsius).",
+   "because": [
+    null,
+    "this is where water freezes.",
+    "this is hot to touch, but only halfway there.",
+    "this is the right number for Fahrenheit, not Celsius."
+   ]
   },
   {
    "topic": "Apply it",
@@ -286,7 +331,13 @@
     "The car lost heat and evaporated"
    ],
    "answer": 0,
-   "explain": "The chocolate took in heat from the hot car. A solid gaining heat and becoming liquid is melting."
+   "explain": "The chocolate took in heat from the hot car. A solid gaining heat and becoming liquid is melting.",
+   "because": [
+    null,
+    "freezing makes things hard, and it needs cold.",
+    "condensing starts from a gas, and the chocolate was solid.",
+    "the car stayed a car; it was the chocolate that changed."
+   ]
   }
  ],
  "glossary": [

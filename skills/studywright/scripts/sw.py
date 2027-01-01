@@ -57,7 +57,30 @@ def check_item(q, tag):
             errs.append(f"{tag}: type needs 'accept' list")
     else:
         errs.append(f"{tag}: unknown type {t}")
-    return errs + check_kinds(q, tag)
+    return errs + check_kinds(q, tag) + check_because(q, tag)
+
+
+# harvestwright: map-it-the-hands-on-guide Moore, Map It (2017), ch. 9 and 11 tier A 2027-01-01
+ABOUT_STUDENT = re.compile(r"^\W*((the |a |some |many )?(students?|learners?|child|kids)\b|(confus|think|assum|believ|mistak|forg[eo]t)\w*s\b|(common )?(misconception|mistake)\b)", re.I)
+
+
+def check_because(q, tag):
+    """Optional `because`: a list parallel to `choices` with the mistake behind each wrong choice, shown
+    when that one is picked. A malformed list fails; a wrong choice left out of it is a warning."""
+    if "because" not in q:
+        return []
+    bs, ch = q["because"], q.get("choices", [])
+    if q.get("type", "mc") != "mc" or not isinstance(bs, list) or len(bs) != len(ch) or not all(b is None or isinstance(b, str) for b in bs):
+        return [f"{tag}: 'because' must be a list of texts as long as 'choices', null for the right one (mc only)"]
+    if isinstance(q.get("answer"), int) and 0 <= q["answer"] < len(bs) and (bs[q["answer"]] or "").strip():
+        return [f"{tag}: because[{q['answer']}] is the right answer; leave it null and say why in 'explain'"]
+    gaps = [str(i) for i, b in enumerate(bs) if i != q.get("answer") and not (b or "").strip()]
+    if gaps:
+        WARNS.append(f"{tag}: because has no line for choice {', '.join(gaps)}: name the mistake, or swap the choice for one that has a mistake behind it")
+    about = [str(i) for i, b in enumerate(bs) if b and ABOUT_STUDENT.search(b)]
+    if about:
+        WARNS.append(f"{tag}: because {', '.join(about)} talks about the student; the student reads it, so say what is wrong with the choice")
+    return []
 
 
 MISTAKE_KINDS = ("concept", "slip", "misread", "procedure")

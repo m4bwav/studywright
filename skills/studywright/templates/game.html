@@ -159,7 +159,7 @@ const fill=(x,h,t)=>x.replace(/\{h\}/g,'<b>'+esc(h)+'</b>').replace(/\{t\}/g,esc
 function chal(qi){const q=DECK.questions[qi];const k=(qi*7+3)%REALM.c.length;const foe=q.foe||(REALM.foes||[])[q.scene?0:k]||REALM.icon;if(q.scene)return[q.scene,q.win||REALM.c[0][1],q.lose||REALM.c[0][2],foe];return[...REALM.c[k],foe]}
 const hex=n=>'#'+n.toString(16).padStart(6,'0');
 // a queue entry is a question index, or {p,s} for step s of question p (asked after a first miss)
-function itemOf(e){if(typeof e==='number'){const b=DECK.questions[e];const n=S.asks[e]||0;const vs=b.variants||[];const v=n>0&&vs.length?vs[(n-1)%vs.length]:null;return{qi:e,q:v?{...b,...v,type:v.type||(v.accept?'type':'mc')}:b,step:false}}
+function itemOf(e){if(typeof e==='number'){const b=DECK.questions[e];const n=S.asks[e]||0;const vs=b.variants||[];const v=n>0&&vs.length?vs[(n-1)%vs.length]:null;return{qi:e,q:v?{...b,because:null,...v,type:v.type||(v.accept?'type':'mc')}:b,step:false}}
  const b=DECK.questions[e.p];if(e.w)return{qi:e.p,q:{topic:b.topic,q:'Right pick. Now: which reason is right?',...b.why,explain:b.why.explain||b.explain,type:'mc'},step:true,why:true};return{qi:e.p,q:{topic:b.topic,explain:b.explain,...b.steps[e.s]},step:true,k:e.s,n:b.steps.length}}
 const rnd=(a,b)=>a+(Math.random()*(b-a+1)|0);
 function outcome(h,ok,gold,boss,foe){const I=h.inv;const out=[];
@@ -299,9 +299,10 @@ function answer(it,ok,given){clearInterval(S.tick);if(S.answeredNow===it)return;
    else{S.queue.splice(Math.min(3,S.queue.length),0,qi);tail='<p class="small">This one will come back in a few questions, worded a new way.</p>'}}
   World.wobble();Sound.no();document.getElementById('card').classList.add('shake')}}
  const right=q.type==='type'?q.accept[0]:q.choices[q.answer];
+ const bc=!ok&&Array.isArray(q.because)&&q.choices?q.because[q.choices.indexOf(given)]:null; // the mistake behind the choice that was picked
  const stg=document.getElementById('stage');if(stg){stg.classList.add(ok?'win':'lose');document.getElementById('fx').innerHTML=fx.map(esc).join('<br>')}
  const fb=document.getElementById('fb');fb.className='fb '+(ok?'ok':'no');
- fb.innerHTML=`<p class="scene">${it.step?(ok?'The piece clicks into place.':'Not that piece.'):boss?(ok?'👹 A clean hit! The boss staggers.':'👹 Too slow or off the mark. The boss shrugs it off.'):fill(C[ok?1:2],h.name,q.topic)}</p>${MIXED&&q.topic?`<div class="topic">Topic: ${esc(q.topic)}</div>`:''}<p class="small">${fx.map(esc).join(' · ')}</p><strong>${ok?'Correct!':'Not quite.'}</strong> ${ok?'':`The answer is <b>${right}</b>.`}<p>${q.explain}</p>${ok||boss?'':tail}${it.step&&ok?tail:''}<div class="row"><button class="go wait" id="nx" disabled>Read it… ${READ_SECS}</button></div>`;
+ fb.innerHTML=`<p class="scene">${it.step?(ok?'The piece clicks into place.':'Not that piece.'):boss?(ok?'👹 A clean hit! The boss staggers.':'👹 Too slow or off the mark. The boss shrugs it off.'):fill(C[ok?1:2],h.name,q.topic)}</p>${MIXED&&q.topic?`<div class="topic">Topic: ${esc(q.topic)}</div>`:''}<p class="small">${fx.map(esc).join(' · ')}</p><strong>${ok?'Correct!':'Not quite.'}</strong> ${ok?'':`The answer is <b>${right}</b>.`}${bc?`<p>You picked <b>${given}</b>: ${bc}</p>`:''}<p>${q.explain}</p>${ok||boss?'':tail}${it.step&&ok?tail:''}<div class="row"><button class="go wait" id="nx" disabled>Read it… ${READ_SECS}</button></div>`;
  const inp=document.getElementById('ans');if(inp)inp.disabled=true;const c=document.getElementById('check');if(c)c.disabled=true;const kb=document.getElementById('keen');if(kb)kb.remove();const dfb=document.getElementById('defer');if(dfb)dfb.closest('.row').remove();
  try{fb.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}const nx=document.getElementById('nx');let left=READ_SECS;const t=setInterval(()=>{left--;if(!nx.isConnected)return clearInterval(t);if(left>0){nx.textContent='Read it… '+left;return}clearInterval(t);nx.disabled=false;nx.classList.remove('wait');nx.innerHTML='Next ▶ <span class="small">(Enter)</span>';nx.focus()},1000);nx.onclick=()=>{if(!nx.disabled)(S.stuckNow!=null?Stuck.after(S.stuckNow,'missed'):next())};
  app.querySelector('.hud').outerHTML=hud()}

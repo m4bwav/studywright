@@ -59,6 +59,7 @@ Retrieval practice tests what is stored; these help store a hard bare fact in th
 - Abstract words need a concrete stand-in first; nonsense or abstract items are the hardest to encode (ch. 6).
 - Ordered lists (planets, steps, a sequence of rulers): a route lesson, one item per spot on a place the child knows well (their home, the game map), recalled by walking it in order. The place supplies the order the items lack (ch. 5). Not built.
 - Gist before verbatim: test the meaning first; ask for exact wording only where the wording is the point (a definition, an assigned poem). For a poem or speech, one image per line or point, and lean on the rhyme and rhythm it already has (ch. 6).
+- Words that must be exact, before the typed recall: say them to somebody, on your feet, wanting something from them (who am I talking to, what should they do or feel?). Students told to do that kept 64% of a text word for word, students told to memorise it 45% (Kaufman, ed., The Complexity of Greatness, 2013, ch. 15; one research team, college students, no children).
 - Chunking needs the pattern already known: teach the rule before a long sequence that uses it (ch. 3).
 - Source: Joshua Foer, Moonwalking with Einstein (2011), ch. 2, 3, 5, 6. A journalist's account; the method is well supported for lists and ordered items, less for understanding. Book rules, unverified by a play test, except the hook warning.
 - Elaborate: connecting the right answer to something already known is reported as a stronger learning method than rote repetition (Ahrens, How to Take Smart Notes, ch. 11.3; McDaniel and Donnelly 1996). Optional per-question key `elaborate` (one line: why or how this connects to something the student already knows), shown after a correct answer on a concept or rule item, distinct from `hook` (shown after a miss, for bare facts). `sw.py check` fails a non-string or empty value. Showing it in game.html is not built yet.
@@ -89,7 +90,8 @@ Retrieval practice tests what is stored; these help store a hard bare fact in th
 
 - [ ] Choices are about the same length and grammar; the right one is not the longest or the most careful.
 - [ ] One answer is clearly best. A "good vs better" item is fine only when the prompt says so ("which is the BEST reason") and `explain` says why the others fall short.
-- [ ] Every wrong choice is a mistake a student really makes (see Distractors above), not filler.
+- [ ] Every wrong choice is a mistake a student really makes (see Distractors above), not filler. Write it before the right one: what the student does or believes, why that looks right, what it leads to. The first and last go into `because` ("You added the tops and the bottoms, so two halves came out as 2/4"). No such mistake to name: swap the choice. Fewer than two: ask it as typed recall (Moore, Map It, 2017, ch. 9 and 10; book rule).
+- [ ] The prompt holds one true detail that makes the commonest mistake tempting (Map It, ch. 10; book rule).
 - [ ] A concept item includes non-examples that look like examples (a whale for "fish"), so it tests the idea and not surface features.
 - [ ] No "all/none of the above", no double negatives, no clue words shared only by the prompt and the answer.
 
@@ -144,7 +146,7 @@ Any adaptive feature is written as three lines before it is built: what the game
 | a long pause before answering | low confidence, not a wrong idea | offer the notes or a hint, no penalty |
 | first-try results for the same items across days | where the child sits against a target success band | change difficulty for the next session only |
 
-- Tag each wrong choice with the misconception it catches. A deck can say it in the item's `explain`; when an item has several plausible lures, write one short line per lure so the explanation can name the mistake that was made.
+- Tag each wrong choice with the misconception it catches. A deck can say it in the item's `explain`; when an item has several plausible lures, write one short line per lure in `because`: on a miss the card shows the line of the picked choice, then `explain`. `sw.py check` warns when a list skips a wrong choice. Keep the verdict and the reason on the card; the book would let adults infer the error, and allows both for beginners (Moore, Map It, ch. 11).
 - Difficulty moves between sessions, never mid-quiz. Live adaptation can raise stress for learners who cope poorly; a child should meet a stable run and a changed one tomorrow. Aim for a band where most first tries succeed but not all; the band numbers are ours to set by play test, the book gives none. Start near four in five first tries right (Hattie, The Sequel, ch. 11, after Wilson et al. 2019: a result about learning models, not a trial with children).
 - Coverage: list the sheet's learning goals in the optional deck key `objectives` and tag questions with `objective`; `sw.py check` fails when a goal has no question or a question names an unknown goal.
 - Questions an AI wrote get a check pass before the child plays: a second read (by the agent against the sheet, or by the parent) that each answer is right, each lure is wrong for a stated reason, and nothing contradicts the sheet. When a fact on the sheet changes, search the deck for every item that uses it.
