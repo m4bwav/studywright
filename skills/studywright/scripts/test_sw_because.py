@@ -22,6 +22,13 @@ def test_a_gap_warns_and_names_the_choice():
     assert errs == [] and len(warns) == 1 and "no line for choice 2:" in warns[0]
 
 
+def test_a_line_about_the_student_warns():
+    for b in ("student confuses melting with freezing", "Students assume it", "Thinks energy is lost", "misconception that it vanishes", "The student forgets the sign", "confuses b with a"):
+        assert run([None, b, "c"])[1] and "talks about the student" in run([None, b, "c"])[1][0], b
+    for b in ("Freezing needs cold, and the car was hot.", "You thought of the other sign.", "Mistaking is human.", "think of ice", "This confuses heat with speed.", "Assembly is in the First Amendment too.", "Kidneys clean the blood."):
+        assert run([None, b, "c"]) == ([], []), b
+
+
 def test_malformed_fails():
     for bad in ("abc", None, {"a": 1}, ["x"], [None, 5, "c"], [None, "b", "c", "d"]):
         assert "as long as 'choices'" in run(bad)[0][0], bad

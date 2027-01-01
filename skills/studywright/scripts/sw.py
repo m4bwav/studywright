@@ -61,6 +61,9 @@ def check_item(q, tag):
 
 
 # harvestwright: map-it-the-hands-on-guide Moore, Map It (2017), ch. 9 and 11 tier A 2027-01-01
+ABOUT_STUDENT = re.compile(r"^\W*((the |a |some |many )?(students?|learners?|child|kids)\b|(confus|think|assum|believ|mistak|forg[eo]t)\w*s\b|(common )?(misconception|mistake)\b)", re.I)
+
+
 def check_because(q, tag):
     """Optional `because`: a list parallel to `choices` with the mistake behind each wrong choice, shown
     when that one is picked. A malformed list fails; a wrong choice left out of it is a warning."""
@@ -74,6 +77,9 @@ def check_because(q, tag):
     gaps = [str(i) for i, b in enumerate(bs) if i != q.get("answer") and not (b or "").strip()]
     if gaps:
         WARNS.append(f"{tag}: because has no line for choice {', '.join(gaps)}: name the mistake, or swap the choice for one that has a mistake behind it")
+    about = [str(i) for i, b in enumerate(bs) if b and ABOUT_STUDENT.search(b)]
+    if about:
+        WARNS.append(f"{tag}: because {', '.join(about)} talks about the student; the student reads it, so say what is wrong with the choice")
     return []
 
 

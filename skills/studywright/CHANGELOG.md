@@ -3,11 +3,11 @@
 Related: [RESEARCH.md](RESEARCH.md), [LEARNINGS.md](LEARNINGS.md), [TESTS.md](TESTS.md).
 
 ## 0.32.0 (2027-01-01)
-- `because` in a multiple-choice item: a list beside `choices` with the mistake behind each wrong one (null for the right one). On a miss the card shows the line of the choice that was picked, then `explain`. It works in variants, steps and the reason question too, and a variant never shows the lines of the first wording, whose choices are others. `sw.py check` fails on a malformed list and warns when a wrong choice has no line. Decks without it play as before.
+- `because` in a multiple-choice item: a list beside `choices` with the mistake behind each wrong one (null for the right one). On a miss the card shows the line of the choice that was picked, then `explain`. It works in variants, steps and the reason question too, and a variant never shows the lines of the first wording, whose choices are others. `sw.py check` fails on a malformed list and warns when a wrong choice has no line, or one that talks about the student instead of to them (two local models wrote 98 of 126 lines that way before the instruction held an example). Decks without it play as before.
 - Until now every miss gave the same `explain`: in 667 of 759 items of our decks it holds no word that stands only in a wrong choice.
 - learning-design.md: how to write a wrong choice (the mistake first, then why it looks right and where it leads; no mistake to name, no choice), and one true detail in the prompt that makes it tempting.
 - learning-design.md: words that must be exact are said to somebody, on your feet and wanting something, before the typed recall.
-- The sample deck shows `because` on all nine multiple-choice items. `scripts/test_sw_because.py`, 5 tests.
+- The sample deck shows `because` on all nine multiple-choice items. `scripts/test_sw_because.py`, 6 tests.
 - because: Cathy Moore, Map It (2017), ch. 9 to 11; Kaufman (ed.), The Complexity of Greatness (2013), ch. 15. Left out: hiding the verdict and letting the learner work it out (the book itself keeps it for beginners), and asking on the finish screen what the misses share (the screen groups them already).
 
 ## 0.31.0 (2027-01-01)
