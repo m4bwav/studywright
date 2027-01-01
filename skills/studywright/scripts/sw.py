@@ -152,6 +152,7 @@ def check(deck):
     errs += check_stuck_break(deck)
     check_praise(deck)
     check_explain_praise(deck)
+    check_explain_bare(deck)
     check_purpose(deck)
     check_compare(deck)
     return errs
@@ -390,6 +391,48 @@ def check_explain_praise(deck):
         m = PRAISE.search(q["explain"]) if isinstance(q.get("explain"), str) else None
         if m:
             WARNS.append(f"FEEDBACK-MIXED-PRAISE q{i}.explain: '{m.group(0)}' in the reason; keep explain to the why and put praise in win")
+
+
+FILLER = frozenset("""a an the is are was were be been being it its this that these those they he she we you i of to in on at by for with from as and or so
+thus hence because therefore since then than if when where which what who whom whose how do does did done has have had can will would should must may might
+also just very too there here not no yes one ones your our their his her them answer answers correct right true false wrong option choice called call
+known name named means mean meaning term word given following question ans ie eg""".split())
+SIGN = r"(?:[+*/\u00d7\u00f7\u00b7\u2212^]|(?<=[\s\d])-(?=[\s\d]))"  # a hyphen inside a word is no minus
+WORKING = re.compile(f"{SIGN}.*=|=.*{SIGN}")
+
+
+def new_words(q):
+    """Words of `explain` that stand in neither the question nor its answer, filler left out. None: cannot tell."""
+    ans = q.get("answer")
+    if isinstance(q.get("choices"), list):
+        ans = [q["choices"][a] for a in (ans if isinstance(ans, list) else [ans])
+               if isinstance(a, int) and 0 <= a < len(q["choices"])]
+    else:
+        ans = q.get("accept")
+    if not ans or not isinstance(ans, list) or not isinstance(q.get("explain"), str) or not q["explain"].strip():
+        return None
+    plain = lambda s: html.unescape(re.sub(r"<[^>]+>", " ", str(s)))
+    if WORKING.search(plain(q["explain"])):
+        return None  # a worked line (8x + 6x = 14x) is a reason made of the question's own numbers
+
+    def words(s):
+        return {w.rstrip("s") or w for w in re.findall(r"[^\W\d_]+|\d+(?:[.,]\d+)*", plain(s).lower()) if w not in FILLER}
+
+    have = words(" ".join([str(q.get("q", ""))] + [str(a) for a in ans]))
+    same = lambda w: w in have or any(w[:6] == h[:6] or (min(len(w), len(h)) > 3 and (w.startswith(h) or h.startswith(w))) for h in have)
+    return sorted(w for w in words(q["explain"]) if (len(w) > 1 or w.isdigit()) and not same(w))
+
+
+def check_explain_bare(deck):
+    """WARN EXPLAIN-BARE, one line for the deck, when reasons only say the question and its answer again. Feedback
+    that gives a reason helps, the bare answer alone hardly does (Timmerman and Kruepke 2006, in Hattie, Visible
+    Learning: The Sequel, ch. 14). An item with a `hook` or `elaborate` shows more than its `explain` and passes."""
+    qs = deck.get("questions", [])
+    bare = [f"q{i}" for i, q in enumerate(qs, 1)
+            if isinstance(q, dict) and not q.get("hook") and not q.get("elaborate") and new_words(q) == []]
+    if bare:
+        WARNS.append(f"EXPLAIN-BARE {', '.join(bare)}: {len(bare)} of {len(qs)} reasons add no word to the question and its answer; "
+                     "say why it is so, what the near miss gets wrong, or add a `hook`")
 
 
 COMPARE = re.compile(

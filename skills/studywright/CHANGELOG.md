@@ -2,6 +2,13 @@
 
 Related: [RESEARCH.md](RESEARCH.md), [LEARNINGS.md](LEARNINGS.md), [TESTS.md](TESTS.md).
 
+## 0.31.0 (2027-01-01)
+- `sw.py check`: WARN EXPLAIN-BARE, one line per deck, names the items whose `explain` holds no word that is not already in the question or its answer. Worked lines (`8x + 6x = 14x`) and items with a `hook` or `elaborate` pass. On two fresh draws of public quiz questions with published explanations: 26 of 300 medical ones and 137 of 200 science ones flagged, every one read was a bare repeat. A third draw (300 questions, 29 flagged) had one wrong hit, a reason built on "only"; that word now counts as new. It misses a repeat padded with one new word. `scripts/test_sw_bare.py`, 12 tests.
+- game.html: the finish screen names one next step: the topic missed most, on paper, then explained aloud; after a perfect run a use outside the sheet.
+- learning-design.md: items that need two sentences, for decks made from a reading passage (Willingham, The Reading Mind, ch. 5; not tried yet). Looked at and dropped from the same book: a check that each term is met outside its definition (53 of 60 terms in the decks here are already), and fading word cards (at most two marks in one text of the sample deck).
+- learning-design.md: a starting number for the difficulty band (about four in five right on the first try), marked as coming from learning models.
+- because: Hattie, Visible Learning: The Sequel (2023), ch. 11 and 14. Left out: effect sizes as rankings (the author warns against it himself), and a too-easy or too-hard line in `sw.py records` (two filed records are not enough to test one).
+
 ## 0.30.0 (2026-12-05)
 - game.html: stuck card after a skip or a second miss of the same item, once per item per run: "Did the example on your sheet make sense?" Yes -> timed break; No -> re-teach card (optional per-question `reteach`, then explain and hook, "go back to the example or ask"); "Keep going" skips. Logged in the record as `stuck`.
 - game.html: break card with a countdown and a return alarm (deck `break_every` 5-60 answered questions, `break_minutes` 1-15, default 5); also the Yes path of the stuck card. Record `breaks` (when, why, ended early).

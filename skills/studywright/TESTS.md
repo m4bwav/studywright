@@ -21,3 +21,5 @@ Script: `python scripts/test_sw_glossary.py` (glossary match logic, its JS twin 
 Script: `python scripts/test_sw_purpose.py` (VAGUE-PRACTICE and NO-WHY-LINE in `sw.py check`). Passed 2026-11-29.
 
 Script: `python scripts/test_sw_books3.py` (the `elaborate` key check and the WARMUP-OVER-4 day-2 warm-up size warning in `sw.py records`). Passed 2026-11-29.
+
+Script: `python scripts/test_sw_bare.py` (EXPLAIN-BARE in `sw.py check`, and the next-step line of the finish screen under node). Headless Chrome look at the finish screen of the built states-of-matter sample. Passed 2027-01-01.

@@ -481,6 +481,9 @@ function finish(){const n=DECK.questions.length;const score=Math.round(100*(n-S.
  const h=H.cur();h.quests++;H.put(h);S.R=record(score);S.score=score;S.done=true;const all=store.get(RKEY)||[];all.push(S.R);
  if(S.duo)S.duo.ids.filter(id=>id!==h.id).forEach(id=>{const d=H.all();const o=d.list.find(x=>x.id===id);if(!o)return;o.quests++;H.save(d);all.push({...S.R,hero:JSON.parse(JSON.stringify(o))});H.put(h)});store.set(RKEY,all.slice(-200));
  S.fname='studywright-'+DECK.id+'-'+stamp()+'.json';download(S.fname,S.R);World.burst();Sound.lvl();finishScreen()}
+// One next step on the finish screen: the topic with the most first-try misses, or a new use after a perfect run (Hattie, The Sequel, ch. 11).
+function nextStep(topics){const e=Object.entries(topics).filter(([,qs])=>qs.length);if(!e.length)return'Next step: find one of these ideas outside the sheet (at home, in a game, in the news) and tell someone how it works there.';
+ const m=Math.max(...e.map(([,qs])=>qs.length)),top=e.find(([,qs])=>qs.length===m)[0];return`Next step: ${top==='Other'?'redo the questions above':`redo the <b>${top}</b> questions`} on paper without looking, then explain one to a grown-up.`}
 function finishScreen(){const h=H.cur();const score=S.score;const stars=score>=90?3:score>=70?2:1;
  const topics={};S.firstMiss.forEach(i=>{const t=DECK.questions[i].topic||'Other';(topics[t]=topics[t]||[]).push(DECK.questions[i])});
  const KN={concept:'Ideas to relearn',procedure:'Steps to practise',misread:'Read the question again',slip:'Slips (you knew it)'};const byKind={};S.firstMiss.forEach(i=>{const k=S.kinds[i];if(k)(byKind[k]=byKind[k]||[]).push(DECK.questions[i])});
@@ -489,6 +492,7 @@ function finishScreen(){const h=H.cur();const score=S.score;const stars=score>=9
  ${S.duo?`<h2>👥 Team scoreboard</h2><ul class="rev">${S.R.duo.map(p=>`<li><b>${esc(p.name)}</b>: ${p.first} right on first try, ${p.right}/${p.asked} answers right, +${p.xp} XP</li>`).join('')}</ul>`:''}
  ${S.boss&&!S.boss.skipped?`<p>👹 Boss: <b>${S.boss.hits}/${S.boss.max}</b> beaten in time${S.boss.hits===S.boss.max?'. The boss is defeated!':'.'}</p>`:''}
  ${S.firstMiss.size?`<h2>Review these before the test</h2><ul class="rev">${Object.entries(topics).map(([t,qs])=>`<li><b>${t}</b>: ${qs.map(q=>(q.review||q.q)+' → <b>'+(q.type==='type'?q.accept[0]:q.choices[q.answer])+'</b>').join('<br>')}</li>`).join('')}</ul>${kindHtml}`:'<p>Perfect run. You are ready.</p>'}
+ <p>👣 ${nextStep(topics)}</p>
  <p><b>Think back</b> (tell the grown-up, it goes in the notes): 1. Were your misses slips, or things you did not know yet? 2. How did you get ready for this? 3. What will you do differently before the test?</p><p class="small">Record saved to Downloads as ${S.fname}.</p>${Kit.notesHtml(S.R,S.fname)}
  <div class="row"><button class="go" id="again">Play again ↻</button><button id="save">Save record again 💾</button><button id="home">Character</button></div></div>`;
  Kit.notesWire(S.R,S.fname);document.getElementById('again').onclick=()=>{const du=S.duo;newRun();if(du)startDuo(du.ids);World.reset();next()};document.getElementById('save').onclick=()=>download(S.fname,S.R);document.getElementById('home').onclick=sheet;
