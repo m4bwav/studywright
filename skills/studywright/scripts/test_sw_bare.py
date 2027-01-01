@@ -51,6 +51,10 @@ def test_word_forms_match_and_look_alikes_do_not():
     assert not run(item("How many moons has Mars?", "2", "2, not 9."))
 
 
+def test_only_is_a_reason():
+    assert not run(item("All are true of bats and birds, except:", "Both lay eggs", "Only birds lay eggs."))
+
+
 def test_check_runs_it():
     sw.WARNS.clear()
     sw.check({"id": "x", "title": "x", "subject": "x", "intro": "x", "questions": [item(Q, "gravity", "Gravity.")]})

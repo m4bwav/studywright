@@ -395,7 +395,7 @@ def check_explain_praise(deck):
 
 FILLER = frozenset("""a an the is are was were be been being it its this that these those they he she we you i of to in on at by for with from as and or so
 thus hence because therefore since then than if when where which what who whom whose how do does did done has have had can will would should must may might
-also just only very too there here not no yes one ones your our their his her them answer answers correct right true false wrong option choice called call
+also just very too there here not no yes one ones your our their his her them answer answers correct right true false wrong option choice called call
 known name named means mean meaning term word given following question ans ie eg""".split())
 SIGN = r"(?:[+*/\u00d7\u00f7\u00b7\u2212^]|(?<=[\s\d])-(?=[\s\d]))"  # a hyphen inside a word is no minus
 WORKING = re.compile(f"{SIGN}.*=|=.*{SIGN}")
