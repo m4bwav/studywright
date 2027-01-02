@@ -120,6 +120,8 @@ def mend_item(q, tag):
     pick = isinstance(fix, dict)
     if not pick and not (isinstance(fix, list) and fix and all(isinstance(x, str) and x.strip() for x in fix)):
         return q, [f"{tag}: mend needs 'fix', a list of texts that count as the right line, or {{choices, answer}}"]
+    if pick and not (isinstance(fix.get("choices"), list) and all(isinstance(x, str) and x.strip() for x in fix["choices"])):
+        return q, [f"{tag}: mend 'fix' needs 'choices', a list of texts, and 'answer', the place of the right one"]
     bare = lambda x: re.sub(r"\s+", "", x).lower()
     good = [fix["choices"][fix["answer"]]] if pick and isinstance(fix.get("answer"), int) and 0 <= fix["answer"] < len(fix.get("choices") or []) else [] if pick else fix
     if bare(ls[w]) in map(bare, good):
@@ -127,6 +129,11 @@ def mend_item(q, tag):
     told = [i for i, x in enumerate(ls) if bare(x) in map(bare, good)]
     if told:
         return q, [f"{tag}: the right line already stands in 'lines' at place {told[0]}; after the mistake every line follows from it, up to a wrong result"]
+    # a line like "a<b" is no tag: the page would read it as one and lose the rest
+    plain = lambda x: re.sub(r"<(?!/?(?:b|i|u|em|strong|sub|sup|br|small)\s*/?>)(?=[A-Za-z/!])", "&lt;", x)
+    ls = [plain(x) for x in ls]
+    if pick:
+        fix = {**fix, "choices": [plain(x) for x in fix["choices"]]}
     out = {k: v for k, v in q.items() if k not in ("lines", "wrong", "fix")}
     ask = f"The line that went wrong: <b>{ls[w]}</b>. " + ("What should it say?" if pick else "Write it the way it should be.")
     out.update(type="mc", mend=True, ordered=True, choices=ls, answer=w, why={"q": ask, **(fix if pick else {"accept": fix})},

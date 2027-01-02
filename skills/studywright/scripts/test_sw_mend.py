@@ -36,6 +36,8 @@ def test_check_takes_it_and_looks_into_the_fix(tmp_path):
     assert sw.check(d) == [] and d["questions"][8]["type"] == "mc" and not [w for w in sw.WARNS if w.startswith("q9")]
     assert sw.check(deck(fix={"choices": ["x"], "answer": 0})) and sw.check(deck(fix={"choices": ["x", "y"], "answer": 7}))
     assert sw.check(deck(lines=["a", "a", "b"]))
+    assert sw.check(deck(fix={"choices": None, "answer": 0})) and sw.check(deck(fix={"choices": [1, 2], "answer": 0}))
+    assert sw.mend_item({**M, "lines": ["a<b and b>c", "x<sup>2</sup>", "c < d"]}, "q")[0]["choices"] == ["a&lt;b and b>c", "x<sup>2</sup>", "c < d"]
     d = deck(); d["questions"][0]["variants"] = [M]
     assert any("unknown type mend" in e for e in sw.check(d))      # a whole item only, not a wording or a step
     w = sw.fold_quest_keys(sw.mend_item(M, "q")[0])
@@ -50,8 +52,12 @@ def page_functions():
 CASES = [("-5", "5", 0), ("5", "-5", 0), ("-5", "\u22125", 1), ("x = -5", "x=-5", 1), ("x = -5", "x = 5", 0), ("2x = 12", "2x = 10", 0), ("2x = 12", "2x=12", 1), ("3/4", "3 4", 0), ("3/4", "3 / 4", 1),
          ("2.4", "2 4", 0), ("2.4", "2.40", 1), ("0.5", ".5", 1), ("77, 59, 44", "77 59 44", 1), ("77, 59, 44", "77 59 45", 0), ("1,200", "1200", 1), ("$15", "15", 1), ("60", "60\u00b0", 1), ("10", "10%", 1),
          ("1803-1804", "1803 1804", 1), ("carbon-14", "Carbon 14", 1), ("carbon-14", "carbon-12", 0), ("July 4, 1776", "jully 4, 1776", 1), ("July 4, 1776", "July 4, 1778", 0), ("Article 5", "Article 6", 0),
-         ("(3, 4)", "3, 4", 1), ("(3, -4)", "(3, 4)", 0), ("2(x+3)", "2 (x + 3)", 0), ("2(x+3)", "2(x + 3)", 1), ("2(x+3)", "2x+3", 0), ("x\u00b2", "x^2", 1), ("H\u2082O", "h2o", 1), ("2x - 5", "2x-5", 1), ("2x - 5", "2x+5", 0),
-         ("5", "5.", 1), ("15 million", "15 milion", 1), ("15 million", "16 million", 0), ("x > 5", "x < 5", 0), ("18", "", 0), ("reproduce", "reproduse", 1), ("reproduce", "regrow", 0), ("1776", "1776!", 1), ("123456", "123457", 0)]
+         ("(3, 4)", "3, 4", 1), ("(3, -4)", "(3, 4)", 0), ("2(x+3)", "2 (x + 3)", 1), ("2(x+3)", "2(x + 3)", 1), ("2(x+3)", "2x+3", 0), ("x\u00b2", "x^2", 1), ("H\u2082O", "h2o", 1), ("2x - 5", "2x-5", 1), ("2x - 5", "2x+5", 0),
+         ("5", "5.", 1), ("15 million", "15 milion", 1), ("15 million", "16 million", 0), ("x > 5", "x < 5", 0), ("18", "", 0), ("reproduce", "reproduse", 1), ("reproduce", "regrow", 0), ("1776", "1776!", 1), ("123456", "123457", 0),
+         # what a tablet writes for the same answer: no space before a unit, its own signs, a plus in front
+         ("12 cm", "12cm", 1), ("12cm", "12 cm", 1), ("12 cm", "12 mm", 0), ("mass 5 kg", "mass 5 g", 0), ("10x", "10 x", 1), ("2H2O", "2 H2O", 1), ("3:45 pm", "3:45 p.m.", 1), ("3:45", "3:54", 0), ("5", "+5", 1), ("-5", "+5", 0), ("5 + 3", "53", 0), ("5", "= 5", 1),
+         ("1/2", "\u00bd", 1), ("1 1/2", "1\u00bd", 1), ("1 1/2", "11/2", 0), ("x >= 3", "x \u2265 3", 1), ("x \u2264 3", "x \u2265 3", 0), ("\u221a16", "16", 0), ("3 x 10^4", "3\u00d710\u2074", 1), ("3 x 4", "34", 0), ("45%", "45 percent", 1), ("72\u00b0F", "72 degrees F", 1),
+         ("SO4^2-", "SO\u2084\u00b2\u207b", 1), ("x^2 + 3", "x^2+3", 1), ("x^2 + 3", "x2 + 3", 0), ("2H2 + O2 -> 2H2O", "2H2 + O2 \u2192 2H2O", 1)]
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs node")

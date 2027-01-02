@@ -243,12 +243,14 @@ let S;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
 function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
-// Typed answers with figures: signs, points, slashes and every digit count; spaces, units signs and hyphens in words do not. Words around the figures may hold a typo.
-function figs(s){const t=String(s).toLowerCase().replace(/[−–—]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/[₀-₉]/g,c=>c.charCodeAt(0)-8320).replace(/[⁰¹²³⁴-⁹]+/g,m=>'^'+[...m].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join(''))
+// Typed answers with figures: signs, points, slashes and every digit count; spaces beside a letter (12 cm, 12cm), unit signs, a plus in front and hyphens in words do not. Words around the figures may hold a typo, a unit of 1 to 3 letters may not.
+function figs(s){const V={'½':'1/2','¼':'1/4','¾':'3/4','⅓':'1/3','⅔':'2/3','⅛':'1/8','⅜':'3/8','⅝':'5/8','⅞':'7/8','⅕':'1/5','≤':'<=','≥':'>=','√':'sqrt ','π':'pi','÷':'/','⁺':'+','⁻':'-','→':'->'};
+ const t=String(s).toLowerCase().replace(/\s+/g,' ').replace(/[½¼¾⅓⅔⅛⅜⅝⅞⅕]/g,c=>' '+V[c]+' ').replace(/[≤≥√π÷→]/g,c=>V[c]).replace(/[−–—]/g,'-').replace(/[×·]/g,'*').replace(/(\d) *x *(?=\d)/g,'$1*').replace(/[₀-₉]/g,c=>c.charCodeAt(0)-8320).replace(/[⁰¹²³⁴-⁹]+/g,m=>'^'+[...m].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/[⁺⁻]/g,c=>V[c]).replace(/\^(\d*[+\-])(?! *[a-z0-9(])/g,'$1')
+ .replace(/(^|[^a-z])(per ?cent|degrees?|dollars?)(?![a-z])/g,'$1 ').replace(/([a-z])\.(?!\d)/g,'$1').replace(/(^|[=<>(,]) *\+ *(?=[\d.])/g,'$1').replace(/^ *= */,'').replace(/(\d) +\(/g,'$1(')
  .replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/\d*\.?\d+/g,m=>m.length>15?m:String(+m)).replace(/([a-z0-9)])\(/g,'$1[').replace(/\)(?=[a-z0-9[])/g,']').replace(/[^a-z0-9.+\-*\/^=<>[\] ]/g,' ').replace(/\.(?!\d)/g,' ');
- const k=x=>x.replace(/ *([+\-*\/^=<>]) */g,'$1').replace(/\s+/g,' ').trim();return [k(t),k(t.replace(/([a-z0-9])-(?=[a-z0-9])/g,'$1 '))]}
-function typedOk(q,v){const n=norm(v);if(!n)return false;return q.accept.some(a=>{const t=norm(a);if(!/[\d₀-₉⁰¹²³⁴-⁹]/.test(a))return n===t||(t.length>4&&lev(n,t)<=Math.floor(t.length/5));
- const A=figs(a),V=figs(v),only=x=>x.replace(/[a-z]+/g,' ').replace(/\s+/g,' ').trim();return A.some(x=>V.some(y=>x===y||(only(x)===only(y)&&lev(x,y)<=Math.ceil(Math.max(0,x.replace(/[^a-z]/g,'').length-3)/5))))})}
+ const k=x=>x.replace(/ *([+\-*\/^=<>]) */g,'$1').replace(/(\d) +(?=[a-z])/g,'$1').replace(/([a-z]) +(?=\d)/g,'$1').replace(/\s+/g,' ').trim();return [k(t),k(t.replace(/([a-z0-9])-(?=[a-z0-9])/g,'$1 '))]}
+function typedOk(q,v){const n=norm(v);return q.accept.some(a=>{const t=norm(a);if(!/[\d₀-₉⁰¹²³⁴-⁹¼-¾⅐-⅞]/.test(a))return!!n&&n===t||(t.length>4&&lev(n,t)<=Math.floor(t.length/5));
+ const A=figs(a),V=figs(v),only=x=>x.replace(/[a-z]+/g,' ').replace(/\s+/g,' ').trim(),unit=x=>(x.match(/\d[a-z]{1,3}(?![a-z])/g)||[]).join();return A.some(x=>V.some(y=>x===y||(only(x)===only(y)&&unit(x)===unit(y)&&lev(x,y)<=Math.ceil(Math.max(0,x.replace(/[^a-z]/g,'').length-3)/5))))})}
 const fixed=q=>q.mend?(q.why.accept?q.why.accept[0]:q.why.choices[q.why.answer]):q.type==='type'?q.accept[0]:q.choices[q.answer]; // what to remember: of a worked answer with a mistake, the line as it should be
 // ---------- hero (persists across every studywright game in this browser) ----------
 const CLASSES={Scholar:{icon:'📜',feat:'scribe'},Ranger:{icon:'🏹',feat:'keen'},Knight:{icon:'🛡️',feat:'wind'},Mage:{icon:'🔮',feat:'focus'}};
