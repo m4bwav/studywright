@@ -3,9 +3,10 @@
 Related: [RESEARCH.md](RESEARCH.md), [LEARNINGS.md](LEARNINGS.md), [TESTS.md](TESTS.md).
 
 ## 0.33.0 (2027-01-01)
-- Fixed: typed answers with figures were compared without signs, points and operators, and with a typo allowed in the digits. `5` passed for `-5`, `x = 5` for `x = -5`, `2 4` for `2.4`, `77 59 45` for `77, 59, 44`, `Article 6` for `Article 5`. Of 213 typed answers with figures in real decks, 212 took a wrong minus sign and 34 a wrong last digit; now none does, and every answer a deck lists still passes. `1,200` and `1200`, `.5` and `0.5`, `x^2` and the raised 2 now count as the same. **Rebuild games that ask for typed numbers.**
+- Fixed: typed answers with figures were compared without signs, points and operators, and with a typo allowed in the digits. `5` passed for `-5`, `x = 5` for `x = -5`, `2 4` for `2.4`, `77 59 45` for `77, 59, 44`, `Article 6` for `Article 5`. Of 213 typed answers with figures in real decks, 212 took a wrong minus sign and 34 a wrong last digit; now none does, and every answer a deck lists still passes. `1,200` and `1200`, `.5` and `0.5`, `x^2` and the raised 2 now count as the same, and so do `12 cm` and `12cm`, `½` and `1/2`, `≥` and `>=`, `3 x 4` and `3×4`, `5` and `+5`; `12 mm` is not `12 cm`. **Rebuild games that ask for typed numbers.**
 - New item `"type": "mend"`: a worked answer with one mistake. The student taps the first wrong line, then writes or picks the line as it should be; picking another line says whether the trouble comes earlier or later. `sw.py check` tests its fields; `toworld` turns it into a choice with numbered lines and a typed wording. The sample deck has one.
 - learning-design.md: when such an item pays (two trials), where states publish the mistake behind each wrong choice, and how much the commonest wrong choice takes.
+- A line such as `a<b` in a mend item is shown as written, not read as a tag.
 - `scripts/test_sw_mend.py`, 5 tests (one needs node).
 - because: Colin Seale, Thinking Like a Lawyer (2nd ed.), ch. 8 and 13, and the studies named in learning-design.md.
 

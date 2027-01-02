@@ -54,7 +54,7 @@ Mistake kinds: an optional per-question `kinds` list, parallel to `choices`, nam
 
 Mend items: `{"type":"mend","q":"Jo solved 2x + 8 = 20. Which line is the first wrong one?","lines":["2x + 8 = 20","2x = 10","x = 5"],"wrong":1,"fix":["2x = 12"],"explain":"20 minus 8 is 12, not 10."}`. Write it as the student would have: the first line is the problem as given, one line goes wrong, and every line after it follows from the mistake to a wrong result (2x = 10 gives x = 5). The right line stands nowhere in `lines`. `wrong` counts from 0 and names the first line that went wrong; `fix` lists the texts that count as the right line, or is `{"choices":[...],"answer":0}` for a sentence. The lines stay in order, and the item is mastered only when it is mended too. A whole item only, not a variant or a step.
 
-Typed figures are read strictly: a wrong digit, sign, decimal point or operator is a miss (`-5` is not `5`), while spaces, `°`, `$`, `%` and commas do not matter. Words still take a small typo.
+Typed figures are read strictly: a wrong digit, sign, decimal point, operator or short unit is a miss (`-5` is not `5`, `12 mm` is not `12 cm`), while spaces, `°`, `$`, `%`, commas and a plus in front do not matter (`12cm`, `½`, `≥` and `×` are understood). Words still take a small typo.
 
 Come back to this: every main question (not a step, a why follow-up or the boss) shows a skip button once per run. The item moves 3 places later (last if fewer remain), is not a miss, keeps the streak, and must still be answered before the run ends; the record lists `deferred`. Source: the Hard Start advice in Oakley and Schewe, Learn Like a Pro (move to an easier item when stuck, come back later).
 
