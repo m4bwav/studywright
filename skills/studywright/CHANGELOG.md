@@ -2,6 +2,14 @@
 
 Related: [RESEARCH.md](RESEARCH.md), [LEARNINGS.md](LEARNINGS.md), [TESTS.md](TESTS.md).
 
+## 0.33.0 (2027-01-01)
+- Fixed: typed answers with figures were compared without signs, points and operators, and with a typo allowed in the digits. `5` passed for `-5`, `x = 5` for `x = -5`, `2 4` for `2.4`, `77 59 45` for `77, 59, 44`, `Article 6` for `Article 5`. Of 213 typed answers with figures in real decks, 212 took a wrong minus sign and 34 a wrong last digit; now none does, and every answer a deck lists still passes. `1,200` and `1200`, `.5` and `0.5`, `x^2` and the raised 2 now count as the same, and so do `12 cm` and `12cm`, `½` and `1/2`, `≥` and `>=`, `3 x 4` and `3×4`, `5` and `+5`; `12 mm` is not `12 cm`. **Rebuild games that ask for typed numbers.**
+- New item `"type": "mend"`: a worked answer with one mistake. The student taps the first wrong line, then writes or picks the line as it should be; picking another line says whether the trouble comes earlier or later. `sw.py check` tests its fields; `toworld` turns it into a choice with numbered lines and a typed wording. The sample deck has one.
+- learning-design.md: when such an item pays (two trials), where states publish the mistake behind each wrong choice, and how much the commonest wrong choice takes.
+- A line such as `a<b` in a mend item is shown as written, not read as a tag.
+- `scripts/test_sw_mend.py`, 5 tests (one needs node).
+- because: Colin Seale, Thinking Like a Lawyer (2nd ed.), ch. 8 and 13, and the studies named in learning-design.md.
+
 ## 0.32.0 (2027-01-01)
 - `because` in a multiple-choice item: a list beside `choices` with the mistake behind each wrong one (null for the right one). On a miss the card shows the line of the choice that was picked, then `explain`. It works in variants, steps and the reason question too, and a variant never shows the lines of the first wording, whose choices are others. `sw.py check` fails on a malformed list and warns when a wrong choice has no line, or one that talks about the student instead of to them (two local models wrote 98 of 126 lines that way before the instruction held an example). Decks without it play as before.
 - Until now every miss gave the same `explain`: in 667 of 759 items of our decks it holds no word that stands only in a wrong choice.

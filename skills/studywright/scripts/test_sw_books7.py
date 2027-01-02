@@ -62,7 +62,7 @@ const ctx={app,document:{getElementById:id=>els[id]||null},Date,Math,String,Set,
  setInterval:f=>{timers.push(f);return timers.length},clearInterval(){},
  next:()=>out.next++,finish:()=>out.finish++,hud:()=>'',esc:s=>String(s),Sound:{alarm:()=>out.alarm++},
  DECK:{break_every:3,break_minutes:1,questions:[{q:'Q1',topic:'T',choices:['x','y'],answer:0,explain:'E1',reteach:'R1 picture'},{q:'Q2',type:'type',accept:['z'],explain:'E2'}]}};
-vm.createContext(ctx);vm.runInContext('var S={answered:0,restAt:0,breaks:[],stuck:[],stuckAsk:new Set()};'+page.slice(a,b).replace(/^const (Stuck|Rest)=/mg,'var $1=')+';this.S=S;',ctx);
+vm.createContext(ctx);vm.runInContext(page.match(/^const fixed=.*$/m)[0].replace('const','var')+'\nvar S={answered:0,restAt:0,breaks:[],stuck:[],stuckAsk:new Set()};'+page.slice(a,b).replace(/^const (Stuck|Rest)=/mg,'var $1=')+';this.S=S;',ctx);
 const S=ctx.S,R={};
 R.due=[0,1,2,3,4].map(n=>{S.answered=n;return ctx.Rest.due()});
 S.answered=3;ctx.Stuck.after(0,'missed');R.askShown=/Did the example/.test(app.h);els.sn.onclick();R.reteach=/R1 picture/.test(app.h)&&/E1/.test(app.h);els.rn.onclick();

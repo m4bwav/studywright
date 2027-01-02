@@ -51,7 +51,8 @@ def check_item(q, tag):
             errs.append(f"{tag}: answer must index into choices")
         if len(set(ch)) != len(ch):
             errs.append(f"{tag}: duplicate choices")
-        lint_mc(q, tag)
+        if not q.get("ordered"):
+            lint_mc(q, tag)
     elif t == "type":
         if not q.get("accept"):
             errs.append(f"{tag}: type needs 'accept' list")
@@ -105,6 +106,42 @@ def check_kinds(q, tag):
     return errs
 
 
+# harvestwright: seale-colin-thinking-like-a-lawyer Seale, Thinking Like a Lawyer (2nd ed.), ch. 8 tier A 2027-01-01
+def mend_item(q, tag):
+    """`"type": "mend"`: a worked answer with one mistake. `lines` are its lines in order, `wrong` is the place
+    (from 0) of the first wrong line, `fix` is that line as it should be (a list of accepted texts, or
+    {choices, answer}). The student taps the wrong line, then mends it. Returns (mc item for the page, errors)."""
+    ls, w, fix = q.get("lines"), q.get("wrong"), q.get("fix")
+    if not isinstance(ls, list) or len(ls) < 2 or not all(isinstance(x, str) and x.strip() for x in ls):
+        return q, [f"{tag}: mend needs 'lines', the worked answer line by line (2 or more texts)"]
+    if not isinstance(w, int) or isinstance(w, bool) or not 0 <= w < len(ls):
+        return q, [f"{tag}: mend needs 'wrong', the place of the first wrong line, counted from 0"]
+    fix = [fix] if isinstance(fix, str) else fix
+    pick = isinstance(fix, dict)
+    if not pick and not (isinstance(fix, list) and fix and all(isinstance(x, str) and x.strip() for x in fix)):
+        return q, [f"{tag}: mend needs 'fix', a list of texts that count as the right line, or {{choices, answer}}"]
+    if pick and not (isinstance(fix.get("choices"), list) and all(isinstance(x, str) and x.strip() for x in fix["choices"])):
+        return q, [f"{tag}: mend 'fix' needs 'choices', a list of texts, and 'answer', the place of the right one"]
+    bare = lambda x: re.sub(r"\s+", "", x).lower()
+    good = [fix["choices"][fix["answer"]]] if pick and isinstance(fix.get("answer"), int) and 0 <= fix["answer"] < len(fix.get("choices") or []) else [] if pick else fix
+    if bare(ls[w]) in map(bare, good):
+        return q, [f"{tag}: 'fix' is the wrong line again"]
+    told = [i for i, x in enumerate(ls) if bare(x) in map(bare, good)]
+    if told:
+        return q, [f"{tag}: the right line already stands in 'lines' at place {told[0]}; after the mistake every line follows from it, up to a wrong result"]
+    # a line like "a<b" is no tag: the page would read it as one and lose the rest
+    plain = lambda x: re.sub(r"<(?!/?(?:b|i|u|em|strong|sub|sup|br|small)\s*/?>)(?=[A-Za-z/!])", "&lt;", x)
+    ls = [plain(x) for x in ls]
+    if pick:
+        fix = {**fix, "choices": [plain(x) for x in fix["choices"]]}
+    out = {k: v for k, v in q.items() if k not in ("lines", "wrong", "fix")}
+    ask = f"The line that went wrong: <b>{ls[w]}</b>. " + ("What should it say?" if pick else "Write it the way it should be.")
+    out.update(type="mc", mend=True, ordered=True, choices=ls, answer=w, why={"q": ask, **(fix if pick else {"accept": fix})},
+               because=[None if i == w else "that line is still right. The mistake comes after it." if i < w
+                        else "the trouble starts higher up. Look for the first line that went wrong." for i in range(len(ls))])
+    return out, []
+
+
 def check_lesson(deck):
     errs = []
     for k in ("id", "title", "subject", "intro", "skills", "map", "contexts", "gold"):
@@ -153,6 +190,12 @@ def check(deck):
         if q.get("q") in seen:
             errs.append(f"{tag}: duplicate prompt")
         seen.add(q.get("q"))
+        if q.get("type") == "mend":
+            q, bad = mend_item(q, tag)
+            errs += bad
+            if bad:
+                continue
+            qs[i - 1] = q
         if not q.get("explain"):
             errs.append(f"{tag}: needs 'explain' (the why, shown after every answer)")
         errs += check_item(q, tag)
@@ -365,7 +408,7 @@ def check_reuse(deck):
             if not isinstance(w, dict):
                 errs.append(f"q{i}: 'why' must be an mc object with choices and answer")
             else:
-                errs += check_item({**w, "type": "mc"}, f"q{i}.why")
+                errs += check_item({**w, "type": "type" if w.get("accept") else "mc"}, f"q{i}.why")
                 tp[1] += 1
     for t, n in mis.items():
         if n < 3:
@@ -769,7 +812,11 @@ def fold_quest_keys(q):
     hook and elaborate -> appended to explain (shown after every answer)."""
     q = dict(q)
     why = q.pop("why", None)
-    if isinstance(why, dict) and why.get("choices"):
+    if q.pop("ordered", None):                          # the world page shuffles choices, so number the lines
+        q["choices"] = [f"Line {i}: {x}" for i, x in enumerate(q["choices"], 1)]
+    if q.pop("mend", None) and why.get("accept"):
+        q["variants"] = list(q.get("variants", [])) + [{"q": why["q"], "type": "type", "accept": why["accept"]}]
+    elif isinstance(why, dict) and why.get("choices"):
         q["variants"] = list(q.get("variants", [])) + [{"q": why.get("q", "Why?"), "choices": why["choices"],
                                                          "answer": why.get("answer", 0),
                                                          "explain": why.get("explain", q.get("explain", ""))}]
