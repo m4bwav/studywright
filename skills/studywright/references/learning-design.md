@@ -92,8 +92,18 @@ Retrieval practice tests what is stored; these help store a hard bare fact in th
 - [ ] One answer is clearly best. A "good vs better" item is fine only when the prompt says so ("which is the BEST reason") and `explain` says why the others fall short.
 - [ ] Every wrong choice is a mistake a student really makes (see Distractors above), not filler. Write it before the right one: what the student does or believes, why that looks right, what it leads to. The first and last go into `because` ("You added the tops and the bottoms, so two halves came out as 2/4"). No such mistake to name: swap the choice. Fewer than two: ask it as typed recall (Moore, Map It, 2017, ch. 9 and 10; book rule).
 - [ ] The prompt holds one true detail that makes the commonest mistake tempting (Map It, ch. 10; book rule).
+- [ ] Look for the mistakes in published ones before making them up. Texas prints, for each released state test of 2025, what a pupil probably did to reach every wrong choice ("rationales", on the [released tests page](https://tea.texas.gov/data-reports/staar/released-test-questions)); the older [item analysis reports](https://tea.texas.gov/data-reports/student-assessment-results/statewide-item-analysis-reports) give the share of pupils per choice. Write the mistake in your own words with your own numbers.
+- [ ] The best lure does most of the work: in 2,025 items of those reports (2018 and 2019) the commonest wrong choice took half of all wrong picks and the top two took 80%. So two lures with a real mistake behind them beat four fillers. It does not sit at A more often than elsewhere, rather less (0.85 of chance; 0.81 in 2021 to 2023), so "never trust A" is no test tip.
 - [ ] A concept item includes non-examples that look like examples (a whale for "fish"), so it tests the idea and not surface features.
 - [ ] No "all/none of the above", no double negatives, no clue words shared only by the prompt and the answer.
+
+## A worked answer with a mistake
+
+`"type": "mend"`: the student taps the first wrong line, then mends it. In two trials with 208 and 390 middle school pupils, finding, explaining and mending errors in decimal problems did no better on the day and better a week later than solving the same problems (d = .33 in the larger one), and pupils liked it less ([McLaren, Adams and Mayer 2015](https://doi.org/10.1007/s40593-015-0064-x)).
+- Take the mistake this student made. With 184 sixth graders, a right solution beside a wrong one beat the right one alone only when the wrong one was the pupil's own kind of mistake ([2026](https://doi.org/10.1016/j.learninstruc.2026.102395)).
+- One mistake per answer, and every later line follows from it, as it would on paper. Teach the right way first; this is for practice, not for the first meeting.
+- On paper or aloud, with a parent: two wrong answers to one problem, a slip and a wrong idea; which is nearer to right, and why? Each side first says the kindest thing about its own mistake. No key, so not for the game (Seale, Thinking Like a Lawyer, ch. 8; book rule).
+- For a word problem, write the answer sentence with a gap before computing ("He needs ___ cases"): it holds the unit and what was asked (Seale, ch. 13; book rule).
 
 ## Before and after a session
 

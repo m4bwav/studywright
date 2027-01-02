@@ -80,6 +80,7 @@ def test_answer_list_and_other_alphabets():
 
 def test_sample_deck_reasons_all_bare():
     deck = json.loads((GAME.parent.parent / "decks" / "sample-states-of-matter.json").read_text(encoding="utf-8"))
+    deck["questions"] = [sw.mend_item(q, "q")[0] if q.get("type") == "mend" else q for q in deck["questions"]]
     assert not run(*deck["questions"])
     for q in deck["questions"]:
         q.pop("hook", None), q.pop("elaborate", None)

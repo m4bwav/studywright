@@ -188,6 +188,28 @@
   },
   {
    "topic": "Changes of state",
+   "q": "Somebody explained how a puddle dries. One line went wrong. Which one is the first wrong line?",
+   "type": "mend",
+   "lines": [
+    "The sun warms the water.",
+    "Warm particles move faster.",
+    "The fastest ones at the top condense into the air.",
+    "The puddle gets smaller."
+   ],
+   "wrong": 2,
+   "fix": {
+    "choices": [
+     "The fastest ones at the top evaporate into the air.",
+     "The fastest ones at the top melt into the air.",
+     "The slowest ones at the top evaporate into the air."
+    ],
+    "answer": 0
+   },
+   "explain": "Evaporating goes from liquid to gas, and it is the fast particles that get away. Condensing is the way back, from gas to liquid.",
+   "review": "A puddle dries by evaporation"
+  },
+  {
+   "topic": "Changes of state",
    "q": "Water drops form on the outside of a cold glass. Which change made them?",
    "compare": true,
    "choices": [

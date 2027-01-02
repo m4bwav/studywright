@@ -43,9 +43,9 @@ def test_a_bad_answer_index_is_no_crash():
 
 def test_the_page_shows_it_on_a_miss_and_keeps_it_out_of_variants():
     g = (Path(__file__).parent.parent / "templates" / "game.html").read_text(encoding="utf-8")
-    assert "{...b,because:null,...v," in g  # a variant has other choices: the list of the first wording does not fit
+    assert "{...b,because:null,ordered:null,...v," in g  # a variant has other choices: the list of the first wording does not fit
     ans = g[g.index("function answer("):g.index("function levelUp(")]
-    assert "const bc=!ok&&" in ans and ans.index("You picked <b>") < ans.index("<p>${q.explain}</p>")
+    assert "const bc=!ok&&" in ans and ans.index("You picked <b>") < ans.index(":q.explain}</p>")
 
 
 if __name__ == "__main__":
